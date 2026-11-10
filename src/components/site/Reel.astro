@@ -1,0 +1,30 @@
+---
+// A strip of photos that drifts sideways. The list is rendered twice so the
+// loop is seamless; the second copy is hidden from assistive technology.
+export interface ReelImage {
+	src: string;
+	alt: string;
+}
+export interface Props {
+	images: ReelImage[];
+	label: string;
+}
+const { images, label } = Astro.props;
+---
+
+<div class="reel" role="group" aria-label={label}>
+	<div class="reel__track">
+		{
+			[...images, ...images].map((image, index) => (
+				<img
+					class="reel__img"
+					src={image.src}
+					alt={index < images.length ? image.alt : ''}
+					aria-hidden={index < images.length ? undefined : 'true'}
+					loading="lazy"
+					decoding="async"
+				/>
+			))
+		}
+	</div>
+</div>

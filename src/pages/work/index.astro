@@ -1,93 +1,90 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import MediaCycle from '../../components/site/MediaCycle.astro';
+import ProjectBar from '../../components/site/ProjectBar.astro';
+import CtaBand from '../../components/site/CtaBand.astro';
 import { getCollection } from 'astro:content';
 
-const projects = (await getCollection('projects')).sort(
-	(a, b) => a.data.order - b.data.order
-);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
 const seo = {
 	title: 'Selected Work — CILO MEDIA STUDIO',
-	description: 'A look at the brands we have helped build, create, and grow.',
+	description:
+		'Recent projects from CILO MEDIA STUDIO: interiors, skincare, a bubble-tea launch and a Korean barbecue restaurant.',
 };
+
+const heroImages = projects.map((project) => ({
+	src: `/assets/images/cilo/work/${project.slug}.jpg`,
+	alt: project.data.coverAlt,
+}));
 ---
 
 <SiteLayout seo={seo}>
-	<section class="section--dark page-hero">
-		<div class="container">
-			<p class="page-hero__eyebrow">Selected Work</p>
-			<h1 class="page-hero__title">Work that earns its keep.</h1>
-			<p class="page-hero__intro">
-				A look at the brands we've helped build, create, and grow.
+	<!-- ============ HERO ============ -->
+	<section class="split-hero">
+		<MediaCycle class="split-hero__media" images={heroImages} dots eager />
+		<div class="split-hero__panel tone tone-olive">
+			<h1 class="statement statement--xl">Selected work</h1>
+			<p class="copy">
+				Strategy first, then made by hand. Scroll on for a few recent projects.
 			</p>
 		</div>
 	</section>
 
-	<div class="work-index">
-		{
-			projects.map((p) => (
-				<a class="work-index__item" href={`/work/${p.slug}`}>
-					<div
-						class="work-index__media media-ph"
-						style={`background-image:url('/assets/images/cilo/work/${p.slug}.jpg')`}
-					/>
-					<div class="work-index__meta">
-						<h2 class="work-index__name">
-							{p.data.title} <span class="muted">— {p.data.category}</span>
-						</h2>
-						<p class="work-index__summary">{p.data.summary}</p>
-						<span class="arrow">View project <span aria-hidden="true">→</span></span>
-					</div>
-				</a>
-			))
-		}
-	</div>
+	<!-- ============ PROJECTS: pinned statement | colour bars ============ -->
+	<section class="section">
+		<div class="container work-list">
+			<div class="work-list__aside">
+				<p class="statement work-list__statement">
+					Real rooms, real food, real people. Here is some of what we have made.
+				</p>
+			</div>
+			<div class="work-list__bars">
+				{
+					projects.map((project) => (
+						<div data-reveal>
+							<ProjectBar project={project} />
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<CtaBand
+		title="Have a project in mind?"
+		lead="Tell us what you are launching, opening or trying to fix."
+		tone="butter"
+	/>
 </SiteLayout>
 
 <style>
-	.work-index__item {
-		position: relative;
-		display: flex;
-		align-items: flex-end;
-		min-height: 86vh;
-		color: #fff;
-		text-decoration: none;
-		border-top: 1px solid rgba(255, 255, 255, 0.12);
+	.work-list {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		align-items: start;
 	}
-	.work-index__media {
-		position: absolute;
-		inset: 0;
+	.work-list__aside {
+		position: sticky;
+		top: 28vh;
 	}
-	.work-index__media::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.72));
-		transition: background var(--theme-transition);
+	.work-list__statement {
+		max-width: 13ch;
 	}
-	.work-index__item:hover .work-index__media::before {
-		background: linear-gradient(
-			180deg,
-			color-mix(in oklab, var(--theme-primary) 25%, transparent),
-			color-mix(in oklab, var(--theme-primary) 80%, black)
-		);
+	.work-list__bars {
+		display: grid;
+		gap: clamp(1.25rem, 2.6vw, 2.25rem);
 	}
-	.work-index__meta {
-		position: relative;
-		padding: clamp(1.5rem, 4vw, 3rem);
-		max-width: 46ch;
-	}
-	.work-index__name {
-		font-family: var(--theme-font-family-serif);
-		font-weight: 500;
-		font-size: clamp(2rem, 3.5vw, 3rem);
-		margin: 0 0 0.75rem;
-	}
-	.work-index__name .muted {
-		color: rgba(255, 255, 255, 0.7);
-	}
-	.work-index__summary {
-		margin: 0 0 1.25rem;
-		color: rgba(255, 255, 255, 0.85);
+	@media (max-width: 900px) {
+		.work-list {
+			grid-template-columns: 1fr;
+		}
+		.work-list__aside {
+			position: static;
+		}
+		.work-list__statement {
+			max-width: 18ch;
+		}
 	}
 </style>

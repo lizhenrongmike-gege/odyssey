@@ -1,72 +1,233 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import Reel from '../components/site/Reel.astro';
+import CtaBand from '../components/site/CtaBand.astro';
 
 const seo = {
 	title: 'About — CILO MEDIA STUDIO',
 	description:
-		'CILO MEDIA STUDIO partners with ambitious brands ready for their next stage of growth — strategy, content, and growth, with clarity.',
+		'CILO Media Studio is a brand and marketing studio in the San Francisco Bay Area: strategy, photography and video, and social marketing from one team.',
 };
+
+const IMG = '/assets/images/cilo';
+
+const reel = [
+	{ src: `${IMG}/about/about-1.jpg`, alt: 'A woman wading in a sunlit stream' },
+	{ src: `${IMG}/work/korean-bbq/02.jpg`, alt: 'Small dishes of Korean side dishes seen from above' },
+	{ src: `${IMG}/services/build-1.jpg`, alt: 'Branded water bottles and certificates for a university program' },
+	{ src: `${IMG}/work/kitchen-surfaces/01.jpg`, alt: 'The corner of a veined stone kitchen island' },
+	{ src: `${IMG}/services/grow-2.jpg`, alt: 'Staff preparing drinks behind the counter of a bubble-tea shop' },
+	{ src: `${IMG}/about/about-4.jpg`, alt: 'Four family portraits in soft cream tones' },
+	{ src: `${IMG}/services/create-3.jpg`, alt: 'A swimmer surfacing in bright blue water' },
+	{ src: `${IMG}/work/skincare-clinic/01.jpg`, alt: 'Hands measuring out skincare product in a treatment room' },
+	{ src: `${IMG}/services/build-2.jpg`, alt: 'A name stamp marking the collar of a child’s shirt' },
+	{ src: `${IMG}/about/about-2.jpg`, alt: 'A double-exposure portrait in deep blue light' },
+];
+
+const offers = [
+	{ name: 'Build', line: 'Strategy, positioning and the look of the brand.', href: '/services#build', tone: 'butter', link: 'Learn more' },
+	{ name: 'Create', line: 'Photography, video and content, made on location.', href: '/services#create', tone: 'clay', link: 'Learn more' },
+	{ name: 'Grow', line: 'Social, creators, campaigns and search.', href: '/services#grow', tone: 'periwinkle', link: 'Learn more' },
+	{ name: 'The work', line: 'Kitchens, clinics, tea shops and barbecue tables.', href: '/work', tone: 'sage', link: 'See projects' },
+];
+
+const sectors = [
+	'Restaurants & cafés',
+	'Food & drink brands',
+	'Beauty & wellness',
+	'Home & interiors',
+	'Consumer products',
+	'Events & education',
+];
+
+const principles = [
+	{ term: 'Clarity first', desc: 'We agree on the audience and the message before a camera comes out, so every piece of work has a job to do.' },
+	{ term: 'Made, not stocked', desc: 'Your real food, rooms, products and people, photographed and filmed on location.' },
+	{ term: 'One team', desc: 'The people who plan the campaign are the people who shoot it and post it.' },
+	{ term: 'Straight talk', desc: 'Clear scopes, clear prices, and honest reporting on what worked and what did not.' },
+];
 ---
 
 <SiteLayout seo={seo}>
-	<section class="section--dark page-hero">
-		<div class="container">
-			<p class="page-hero__eyebrow">About</p>
-			<h1 class="page-hero__title">Marketing with clarity, built for growth.</h1>
-			<p class="page-hero__intro">
-				We partner with ambitious brands ready for their next stage of growth.
-			</p>
+	<!-- ============ INTRO: heading left | body right ============ -->
+	<section class="section about-intro">
+		<div class="container duo">
+			<h1 class="statement statement--xl">About <span class="step">CILO</span></h1>
+			<div class="copy about-intro__copy">
+				<p>
+					CILO Media Studio is a brand and marketing studio in the San Francisco
+					Bay Area. We help businesses work out what they stand for, then make
+					the photos, films and campaigns that show it.
+				</p>
+				<p>
+					Most growing brands end up juggling a strategist, a photographer and
+					someone to run social, and the three rarely talk to each other. We put
+					all of it in one studio, so the thinking and the making stay connected.
+				</p>
+				<p>
+					Our clients are restaurants and cafés, food and drink brands, clinics,
+					home and interiors businesses, and the people behind events and
+					programs. Some come to us for a launch. Others come for the
+					month-to-month work of staying visible.
+				</p>
+			</div>
 		</div>
 	</section>
 
+	<!-- ============ DRIFTING PHOTOS ============ -->
+	<div class="about-reel">
+		<Reel images={reel} label="A selection of photographs by the studio" />
+	</div>
+
+	<!-- ============ WHAT WE DO ============ -->
 	<section class="section">
-		<div class="container split">
-			<div class="split__aside">
-				<h2 class="section__title">Why CILO</h2>
-			</div>
-			<div class="split__body prose">
-				<p class="lead">
-					Growth doesn't happen by accident. It happens when a brand has a clear
-					identity, a compelling story, and the right strategy.
-				</p>
-				<p>
-					At CILO, we help businesses define who they are, communicate what makes
-					them different, and turn thoughtful marketing into long-term brand
-					growth.
-				</p>
-				<p>
-					Whether you're launching something new, entering your next stage of
-					growth, or redefining your brand, we're here to help you move
-					forward—with clarity.
-				</p>
+		<div class="container">
+			<h2 class="statement about-offer__title">
+				Three ways to work with us, and what the result looks like.
+			</h2>
+			<div class="tiles">
+				{
+					offers.map((offer, index) => (
+						<a
+							class={`tile tone tone-${offer.tone}`}
+							href={offer.href}
+							data-reveal
+							style={`--reveal-delay:${index * 0.08}s`}
+						>
+							<div class="tile__head">
+								<h3 class="statement statement--sm tile__name">{offer.name}</h3>
+								<p class="tile__line">{offer.line}</p>
+							</div>
+							<span class="arrow tile__link">
+								{offer.link} <span aria-hidden="true">→</span>
+							</span>
+						</a>
+					))
+				}
 			</div>
 		</div>
 	</section>
 
-	<div
-		class="about-band media-ph"
-		style="background-image:url('/assets/images/cilo/about/about-band.jpg')"
-	></div>
-
-	<section class="section section--cobalt cta">
-		<div class="container cta__inner">
-			<h2 class="section__title">Let's build something that matters.</h2>
-			<a class="btn btn--onCobalt" href="/contact">Book a Discovery Call</a>
+	<!-- ============ WHO WE WORK WITH ============ -->
+	<section class="section tone tone-oxblood">
+		<div class="container duo">
+			<div class="duo__aside">
+				<h2 class="statement">Who we work with</h2>
+				<p class="copy">
+					Businesses where the product is physical and the customer is nearby:
+					places people eat, things people buy, rooms people walk into.
+				</p>
+			</div>
+			<ul class="sectors">
+				{
+					sectors.map((sector, index) => (
+						<li data-reveal style={`--reveal-delay:${index * 0.06}s`}>
+							{sector}
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
+
+	<!-- ============ WHAT YOU CAN EXPECT ============ -->
+	<section class="section">
+		<div class="container duo">
+			<div class="duo__aside">
+				<h2 class="statement">What you can expect</h2>
+			</div>
+			<dl class="rows">
+				{
+					principles.map((principle) => (
+						<div data-reveal>
+							<dt class="rows__term">{principle.term}</dt>
+							<dd class="rows__desc">{principle.desc}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<CtaBand
+		title="Let's build something that matters."
+		lead="Tell us about your brand and where you want it to go."
+		tone="olive"
+	/>
 </SiteLayout>
 
 <style>
-	.about-band {
-		width: 100%;
-		aspect-ratio: 16 / 7;
+	.about-intro {
+		padding-top: clamp(3rem, 6vw, 5.5rem);
 	}
-	.cta__inner {
-		text-align: center;
-		max-width: 44ch;
-		margin-inline: auto;
+	.about-intro__copy {
+		font-size: 1rem;
+		max-width: 46ch;
 	}
-	.cta__inner .section__title {
-		margin-bottom: 2rem;
+	.about-reel {
+		padding-bottom: clamp(1rem, 3vw, 3rem);
+	}
+
+	/* ---------- colour tiles ---------- */
+	.about-offer__title {
+		max-width: 22ch;
+		margin-bottom: clamp(2rem, 4vw, 3.5rem);
+	}
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: clamp(1rem, 2.6vw, 2.5rem);
+	}
+	.tile {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2rem;
+		aspect-ratio: 1;
+		padding: clamp(1.1rem, 1.8vw, 1.6rem);
+		text-decoration: none;
+		transition: transform 0.5s var(--ease-out);
+	}
+	.tile:hover {
+		transform: translateY(-6px);
+	}
+	.tile:hover .arrow > span {
+		transform: translateX(0.4rem);
+	}
+	.tile__head {
+		display: grid;
+		gap: 0.6rem;
+	}
+	.tile__line {
+		font-size: 0.88rem;
+		line-height: 1.4;
+		max-width: 22ch;
+		margin: 0;
+	}
+	.tile__link {
+		align-self: flex-end;
+	}
+
+	/* ---------- sectors: rows alternate grotesque and serif ---------- */
+	.sectors {
+		display: grid;
+		gap: 0.15em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: clamp(1.7rem, 3vw, 3rem);
+		line-height: 1.14;
+		letter-spacing: -0.02em;
+	}
+	.sectors li:nth-child(even) {
+		font-family: var(--theme-font-family-serif);
+		font-weight: 300;
+		letter-spacing: -0.015em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tile {
+			transition: none;
+		}
 	}
 </style>

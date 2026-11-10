@@ -1,72 +1,199 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import CtaBand from '../components/site/CtaBand.astro';
 
 const seo = {
 	title: 'Team — CILO MEDIA STUDIO',
 	description:
-		'Great brands are built by people who share the same vision. Meet the team behind CILO.',
+		'A small crew of strategists, photographers, editors and social leads who plan the work and then make it.',
 };
 
-// Placeholder members — replace with real people/photos (see ASSETS.md).
-const members = [1, 2, 3, 4];
+const IMG = '/assets/images/cilo';
+
+// Add real people here to switch the page to a portrait grid:
+//   { name: 'First name', role: 'Role', photo: '/assets/images/cilo/team/<file>.jpg' }
+// Portraits are 4:5. While the list is empty the page shows the roles on a project.
+const members: { name: string; role: string; photo: string }[] = [];
+
+const roles = [
+	{ name: 'Strategy', detail: 'Audience, positioning, messaging' },
+	{ name: 'Creative direction', detail: 'The look, the shot list, the styling' },
+	{ name: 'Photo & film', detail: 'Camera, light and sound on location' },
+	{ name: 'Editing', detail: 'Colour, cuts and captions' },
+	{ name: 'Social & creators', detail: 'Calendar, community, partnerships' },
+	{ name: 'Client lead', detail: 'Your one point of contact' },
+];
 ---
 
 <SiteLayout seo={seo}>
-	<section class="section--dark page-hero">
-		<div class="container">
-			<p class="page-hero__eyebrow">Team</p>
-			<h1 class="page-hero__title">The Team Behind Every Great Brand</h1>
-			<p class="page-hero__intro">
-				Great brands aren't built by one person. They're built by people who
-				share the same vision.
-			</p>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="container">
-			<div class="team-grid">
-				{
-					members.map((n) => (
-						<article class="member">
-							<div
-								class="member__media media-ph"
-								style={`background-image:url('/assets/images/cilo/team/member-${n}.jpg')`}
-							/>
-							<h2 class="member__name">Name</h2>
-							<p class="member__role muted">Role / Title</p>
-						</article>
-					))
-				}
+	<!-- ============ INTRO: heading left | body right ============ -->
+	<section class="section team-intro">
+		<div class="container duo">
+			<h1 class="statement statement--xl">The team <span class="step">behind CILO</span></h1>
+			<div class="copy team-intro__copy">
+				<p>
+					Great brands aren't built by one person. They're built by people who
+					share the same picture of where the brand is going.
+				</p>
+				<p>
+					CILO is a small crew on purpose. The strategist who writes your plan is
+					in the room on shoot day, and the person who edits the film knows what
+					the caption needs to say. You deal with one team that has seen the
+					whole project.
+				</p>
 			</div>
 		</div>
 	</section>
+
+	<!-- ============ PEOPLE (or, until portraits arrive, the roles on a project) ============ -->
+	<section class="section tone tone-periwinkle">
+		<div class="container">
+			{
+				members.length > 0 ? (
+					<div class="people">
+						{members.map((member, index) => (
+							<article class="person" data-reveal style={`--reveal-delay:${(index % 3) * 0.08}s`}>
+								<img src={member.photo} alt={`${member.name}, ${member.role}`} loading="lazy" decoding="async" />
+								<h2 class="statement statement--sm">{member.name}</h2>
+								<p class="caps">{member.role}</p>
+							</article>
+						))}
+					</div>
+				) : (
+					<>
+						<h2 class="statement roles__title">Who is on your project</h2>
+						<ul class="roles">
+							{roles.map((role, index) => (
+								<li data-reveal style={`--reveal-delay:${(index % 3) * 0.08}s`}>
+									<h3 class="statement statement--sm">{role.name}</h3>
+									<p class="caps">{role.detail}</p>
+								</li>
+							))}
+						</ul>
+					</>
+				)
+			}
+		</div>
+	</section>
+
+	<!-- ============ ON SET ============ -->
+	<section class="section">
+		<div class="container onset">
+			<figure class="onset__wide" data-reveal="wipe">
+				<img
+					src={`${IMG}/team/studio-1.jpg`}
+					alt="Cameras, monitors and lights set up for a studio video shoot"
+					width="1800"
+					height="1350"
+					loading="lazy"
+					decoding="async"
+				/>
+				<figcaption class="caps">In the studio</figcaption>
+			</figure>
+			<figure class="onset__tall" data-reveal="wipe" style="--reveal-delay:0.12s">
+				<img
+					src={`${IMG}/team/studio-2.jpg`}
+					alt="Film lights on stands beside a stack of branded panels"
+					width="1350"
+					height="1800"
+					loading="lazy"
+					decoding="async"
+				/>
+				<figcaption class="caps">Lighting a product shoot</figcaption>
+			</figure>
+		</div>
+	</section>
+	<figure class="onset-band" data-reveal="wipe">
+		<img
+			src={`${IMG}/team/studio-3.jpg`}
+			alt="Guests raising glasses of sparkling wine at an outdoor brand event"
+			width="1800"
+			height="1200"
+			loading="lazy"
+			decoding="async"
+		/>
+	</figure>
+
+	<CtaBand
+		title="Work with us."
+		lead="Tell us about your brand. We will tell you who would be on it and what we would do first."
+		tone="olive"
+	/>
 </SiteLayout>
 
 <style>
-	.team-grid {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: clamp(1rem, 2.5vw, 2rem);
+	.team-intro {
+		padding-top: clamp(3rem, 6vw, 5.5rem);
 	}
-	.member__media {
+	.team-intro__copy {
+		font-size: 1rem;
+		max-width: 46ch;
+	}
+
+	/* ---------- roles / people ---------- */
+	.roles__title {
+		margin-bottom: clamp(2rem, 4vw, 3.5rem);
+	}
+	.roles,
+	.people {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 4rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.roles li {
+		display: grid;
+		gap: 0.6rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+	}
+	.roles h3 {
+		font-family: var(--theme-font-family-serif);
+	}
+	.person img {
+		width: 100%;
 		aspect-ratio: 4 / 5;
+		object-fit: cover;
 		margin-bottom: 1rem;
 	}
-	.member__name {
-		font-family: var(--theme-font-family-serif);
-		font-weight: 500;
-		font-size: clamp(1.4rem, 2vw, 1.8rem);
-		margin: 0 0 0.15rem;
+	.person .caps {
+		margin-top: 0.4rem;
 	}
-	.member__role {
+
+	/* ---------- on set ---------- */
+	.onset {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+		gap: clamp(1rem, 3vw, 3rem);
+		align-items: end;
+	}
+	.onset figure,
+	.onset-band {
 		margin: 0;
-		font-size: 0.9rem;
-		color: color-mix(in oklab, var(--theme-on-bg) 60%, transparent);
 	}
+	.onset img,
+	.onset-band img {
+		width: 100%;
+		height: auto;
+	}
+	.onset figcaption {
+		margin-top: 0.75rem;
+	}
+	.onset-band img {
+		aspect-ratio: 16 / 7;
+		object-fit: cover;
+		object-position: center 35%;
+	}
+
 	@media (max-width: 900px) {
-		.team-grid {
-			grid-template-columns: repeat(2, 1fr);
+		.roles,
+		.people {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.onset {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

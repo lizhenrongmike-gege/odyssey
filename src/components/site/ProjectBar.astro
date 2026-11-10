@@ -1,0 +1,30 @@
+---
+// One project as a colour bar: title top-left, link bottom-left, a slice of
+// the cover photo on the right. Used on the Work index and as "next project".
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+	project: CollectionEntry<'projects'>;
+	label?: string;
+	headingLevel?: 'h2' | 'h3';
+}
+const { project, label = 'See project', headingLevel: Heading = 'h2' } = Astro.props;
+---
+
+<a class={`pbar tone tone-${project.data.tone}`} href={`/work/${project.slug}`}>
+	<div class="pbar__text">
+		<div class="pbar__head">
+			<Heading class="statement statement--sm">{project.data.title}</Heading>
+			<p class="caps">{project.data.category}</p>
+		</div>
+		<span class="arrow">{label} <span aria-hidden="true">→</span></span>
+	</div>
+	<div class="pbar__media">
+		<img
+			src={`/assets/images/cilo/work/${project.slug}.jpg`}
+			alt={project.data.coverAlt}
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+</a>

@@ -1,0 +1,17 @@
+---
+// Closing call-to-action band shared by every page.
+export interface Props {
+	title: string;
+	lead?: string;
+	tone?: string;
+}
+const { title, lead, tone = 'butter' } = Astro.props;
+---
+
+<section class={`section tone tone-${tone}`}>
+	<div class="container cta-band__inner" data-reveal>
+		<h2 class="statement">{title}</h2>
+		{lead && <p class="copy">{lead}</p>}
+		<a class="btn btn--tone" href="/contact">Book a Discovery Call</a>
+	</div>
+</section>

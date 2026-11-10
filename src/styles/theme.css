@@ -1,22 +1,35 @@
 :root {
-	/* ===== Brand palette — electric cobalt accent on a restrained warm off-white (OKLCH) ===== */
-	--theme-primary: oklch(0.5 0.21 264);
-	--theme-primary-hover: oklch(0.44 0.22 264);
-	--theme-on-primary: #ffffff;
+	/* ===== Brand palette =====
+	   Muted, colourful blocks on a soft warm white. Each section is one field of
+	   colour (see the .tone-* classes in site.css). */
+	--c-paper: #faf8f3;
+	--c-ink: #1f1c1a;
+	--c-night: #1e1b19;
+	--c-cream: #f0e6cf;
+	--c-butter: #efdc8c;
+	--c-sage: #bfc5a6;
+	--c-clay: #cba387;
+	--c-periwinkle: #8e9bd0;
+	--c-oxblood: #7a352f;
+	--c-olive: #636a3c;
 
-	/* Accent aliases (links, highlights, glows) */
-	--theme-accent: oklch(0.5 0.21 264);
-	--theme-accent-hover: oklch(0.44 0.22 264);
-	--theme-accent-soft: oklch(0.5 0.21 264 / 0.14);
+	--theme-primary: var(--c-oxblood);
+	--theme-primary-hover: #5e2722;
+	--theme-on-primary: var(--c-paper);
 
-	--theme-bg: oklch(0.992 0.004 95);
-	--theme-on-bg: oklch(0.24 0.012 264);
+	/* Accent aliases (links, highlights) */
+	--theme-accent: var(--c-oxblood);
+	--theme-accent-hover: #5e2722;
+	--theme-accent-soft: rgb(122 53 47 / 0.14);
 
-	--theme-surface-1: oklch(0.965 0.006 95);
-	--theme-on-surface-1: oklch(0.24 0.012 264);
+	--theme-bg: var(--c-paper);
+	--theme-on-bg: var(--c-ink);
 
-	--theme-surface-2: oklch(0.95 0.04 264);
-	--theme-on-surface-2: oklch(0.24 0.012 264);
+	--theme-surface-1: var(--c-cream);
+	--theme-on-surface-1: var(--c-ink);
+
+	--theme-surface-2: var(--c-sage);
+	--theme-on-surface-2: var(--c-ink);
 
 	/* ===== Theme Shapes ===== */
 	/* Set this to 0 if you want all of the rounded cards, images, etc to be straight edges */
@@ -25,6 +38,7 @@
 
 	/* ===== Theme Transition ===== */
 	--theme-transition: 0.2s ease-in-out;
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
 	/* ===== Theme Layout ===== */
 	--section-margin: 3rem;
@@ -32,12 +46,13 @@
 	--container-max-width: 1440px;
 	--container-max-width-narrow: 960px;
 	--container-padding: 0 1rem;
+	--gutter: clamp(1.25rem, 3vw, 3rem);
 
 	--theme-blog-post-header-width: 1200px;
 
 	/* ===== Theme Fonts ===== */
-	/* Headings + logo use the display face; body uses the text face. */
-	--theme-font-family-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+	/* Statements use the light display serif; everything else uses the grotesque. */
+	--theme-font-family-serif: 'Boska', 'Bodoni Moda', Georgia, 'Times New Roman', serif;
 	--theme-font-family-sans: 'Neue Haas Grotesk Text', 'Helvetica Neue', Arial,
 		sans-serif;
 }

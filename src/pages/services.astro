@@ -1,117 +1,282 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import MediaCycle from '../components/site/MediaCycle.astro';
+import CtaBand from '../components/site/CtaBand.astro';
 
 const seo = {
 	title: 'Services — CILO MEDIA STUDIO',
 	description:
-		'Build, Create, Grow — brand strategy, content production, and marketing that turns strategy into momentum.',
+		'Build, Create, Grow: brand strategy, photography and video, social media, creator partnerships, campaigns and search from one Bay Area studio.',
 };
+
+const IMG = '/assets/images/cilo';
+
+const heroImages = [
+	{ src: `${IMG}/services/create-3.jpg`, alt: 'A swimmer surfacing in bright blue water' },
+	{ src: `${IMG}/services/grow-1.jpg`, alt: 'Sample cups of milk tea lined up on a table at a tasting event' },
+	{ src: `${IMG}/services/build-1.jpg`, alt: 'Branded water bottles and certificates for a university program' },
+];
 
 const services = [
 	{
 		name: 'Build',
 		slug: 'build',
-		subtitle: 'Build a strong foundation.',
-		body: 'We define who you are and how you show up — the strategy, positioning, and creative direction everything else is built on.',
-		tags: ['Brand Strategy', 'Positioning', 'Messaging', 'Creative Direction'],
+		tone: 'sage',
+		barTone: 'olive',
+		tagline: 'Get the story straight before anything gets made.',
+		body: 'Strategy is the cheapest part to skip and the most expensive part to fix later. We start by working out who the brand is for, what it should sound like and how it should look. Then we write it down, so every photo, caption and campaign pulls in the same direction.',
+		items: [
+			{ term: 'Brand strategy', desc: 'Your audience, your competitors and the one idea your brand should be known for.' },
+			{ term: 'Positioning & messaging', desc: 'A short guide your whole team can use: tagline options, key messages and tone of voice.' },
+			{ term: 'Creative direction', desc: 'Moodboards, colour and type direction, and a photo style to follow on every shoot.' },
+			{ term: 'Launch planning', desc: 'A channel-by-channel plan for an opening, a new product or a rebrand.' },
+		],
+		goodFor: 'New brands, openings, and businesses that have outgrown their first look.',
+		images: [
+			{ src: `${IMG}/services/build-1.jpg`, alt: 'Branded water bottles and certificates for a university program' },
+			{ src: `${IMG}/services/build-2.jpg`, alt: 'A name stamp marking the collar of a child’s shirt' },
+			{ src: `${IMG}/services/build-3.jpg`, alt: 'Fluted oak paneling under a pale stone counter' },
+			{ src: `${IMG}/services/build-4.jpg`, alt: 'Two illustrated name stamps beside coloured pencils and a toy car' },
+		],
+		link: { label: 'Start with a discovery call', href: '/contact' },
 	},
 	{
 		name: 'Create',
 		slug: 'create',
-		subtitle: 'Bring ideas to life.',
-		body: 'We bring the brand to life — photography, video, and content produced to work across every channel.',
-		tags: ['Photography', 'Videography', 'Content Production', 'Creative Assets'],
+		tone: 'oxblood',
+		barTone: 'butter',
+		tagline: 'Photos and films made on location, by us.',
+		body: 'We photograph and film your real space, your real product and your real people. Every shoot is planned around where the content will run, so one day on set can cover the website, the menu and the next month of posts.',
+		items: [
+			{ term: 'Photography', desc: 'Food, product, interiors and portraits, lit and styled on site.' },
+			{ term: 'Short-form video', desc: 'Vertical films shot and cut for Reels, TikTok and Shorts.' },
+			{ term: 'Event coverage', desc: 'Openings, tastings, seminars and launches, delivered while they are still news.' },
+			{ term: 'Content days', desc: 'A recurring shoot that keeps a library of fresh images ready to post.' },
+			{ term: 'Creative assets', desc: 'Menus, covers, graphics and templates for social and print.' },
+		],
+		goodFor: 'Restaurants, clinics, shops and product brands that need to be seen properly.',
+		images: [
+			{ src: `${IMG}/services/create-1.jpg`, alt: 'Chopsticks lifting a slice of vegetable pancake against a black background' },
+			{ src: `${IMG}/services/create-3.jpg`, alt: 'A swimmer surfacing in bright blue water' },
+			{ src: `${IMG}/services/create-2.jpg`, alt: 'Cameras, monitors and lights set up for a studio video shoot' },
+			{ src: `${IMG}/services/create-4.jpg`, alt: 'Two dancers in red light, blurred by movement' },
+		],
+		link: { label: 'See the work', href: '/work' },
 	},
 	{
 		name: 'Grow',
 		slug: 'grow',
-		subtitle: 'Turn strategy into momentum.',
-		body: 'We turn the foundation into momentum with marketing, SEO, campaigns, social, and creator partnerships.',
-		tags: ['Marketing', 'SEO', 'Campaigns', 'Social Media', 'Creator Partnerships'],
+		tone: 'periwinkle',
+		barTone: 'night',
+		tagline: 'Put the brand in front of the right people, every week.',
+		body: 'Good content still needs a plan for where it goes. We run the channels, bring in creators your customers already follow, and build campaigns around the moments that matter to your business.',
+		items: [
+			{ term: 'Social media management', desc: 'A monthly calendar, posting, captions and community replies.' },
+			{ term: 'Creator partnerships', desc: 'We find, brief and manage local creators and influencers who fit the brand.' },
+			{ term: 'Campaigns', desc: 'Openings, seasonal pushes and product launches, planned from the idea to the last post.' },
+			{ term: 'SEO & local search', desc: 'Website copy and local listings that help nearby customers find you.' },
+			{ term: 'Reporting', desc: 'A plain-language monthly summary: what ran, what worked and what changes next.' },
+		],
+		goodFor: 'Brands with good content and no time to run it, or a launch coming up.',
+		images: [
+			{ src: `${IMG}/services/grow-2.jpg`, alt: 'Staff preparing drinks behind the counter of a bubble-tea shop' },
+			{ src: `${IMG}/services/grow-4.jpg`, alt: 'Guests raising glasses of sparkling wine at an outdoor brand event' },
+			{ src: `${IMG}/services/grow-3.jpg`, alt: 'An audience listening to a speaker in a room with tall windows' },
+			{ src: `${IMG}/services/grow-1.jpg`, alt: 'Sample cups of milk tea lined up on a table at a tasting event' },
+		],
+		link: { label: 'Book a discovery call', href: '/contact' },
 	},
+];
+
+const steps = [
+	{ term: 'Discovery call', desc: 'We talk through your brand, your goals and what you have already tried.' },
+	{ term: 'Proposal', desc: 'You get a written scope, timeline and price before any work starts.' },
+	{ term: 'Make', desc: 'Strategy sessions, shoot days and edits, with your review built into each stage.' },
+	{ term: 'Launch and adjust', desc: 'We publish, watch what works and shape the next month around it.' },
 ];
 ---
 
 <SiteLayout seo={seo}>
-	<section class="section--dark page-hero">
-		<div class="container">
-			<p class="page-hero__eyebrow">Services</p>
-			<h1 class="page-hero__title">Build. Create. Grow.</h1>
-			<p class="page-hero__intro">
-				Three ways we help brands move forward — foundation, production, and
-				momentum.
-			</p>
+	<!-- ============ HERO ============ -->
+	<section class="split-hero">
+		<MediaCycle class="split-hero__media" images={heroImages} dots eager />
+		<div class="split-hero__panel">
+			<h1 class="statement statement--xl services__statement">
+				Strategy, content and growth, from one studio.
+			</h1>
+			<div class="split-hero__foot">
+				<p class="copy">
+					Three ways we help: <a class="services__jump" href="#build">Build</a> the
+					foundation, <a class="services__jump" href="#create">Create</a> the content,
+					<a class="services__jump" href="#grow">Grow</a> the audience. Take one or
+					all three.
+				</p>
+				<a class="arrow" href="/contact">Book a discovery call <span aria-hidden="true">→</span></a>
+			</div>
 		</div>
 	</section>
 
+	<!-- ============ BUILD / CREATE / GROW ============ -->
 	{
-		services.map((s, i) => (
-			<section class={`section service-row ${i % 2 === 1 ? 'service-row--rev' : ''}`} id={s.slug}>
-				<div class="container service-row__grid">
-					<div
-						class="service-row__media media-ph"
-						style={`background-image:url('/assets/images/cilo/services/${s.slug}.jpg')`}
-					/>
-					<div class="service-row__body">
-						<h2 class="section__title">{s.name}</h2>
-						<p class="lead">{s.subtitle}</p>
-						<p class="service-row__desc">{s.body}</p>
-						<ul class="taglist">
-							{s.tags.map((t) => <li>{t}</li>)}
-						</ul>
+		services.map((service, index) => (
+			<section
+				class:list={['svc', 'tone', `tone-${service.tone}`, { 'svc--flip': index % 2 === 1 }]}
+				id={service.slug}
+			>
+				<div class="svc__text">
+					<div class="svc__intro">
+						<h2 class="statement statement--xl">{service.name}</h2>
+						<p class="statement statement--sm svc__tagline">{service.tagline}</p>
+					</div>
+					<p class="copy svc__body">{service.body}</p>
+					<dl class="rows">
+						{service.items.map((item) => (
+							<div data-reveal>
+								<dt class="rows__term">{item.term}</dt>
+								<dd class="rows__desc">{item.desc}</dd>
+							</div>
+						))}
+					</dl>
+					<p class="svc__fit">
+						<span class="caps">Good for</span>
+						{service.goodFor}
+					</p>
+				</div>
+				<div class="svc__media">
+					<div class="svc__sticky">
+						<MediaCycle class="svc__cycle" images={service.images} dots />
+						<a class={`linkbar tone tone-${service.barTone}`} href={service.link.href}>
+							{service.link.label} <span aria-hidden="true">→</span>
+						</a>
 					</div>
 				</div>
 			</section>
 		))
 	}
 
-	<section class="section section--cobalt cta">
-		<div class="container cta__inner">
-			<h2 class="section__title">Not sure where to start?</h2>
-			<a class="btn btn--onCobalt" href="/contact">Book a Discovery Call</a>
+	<!-- ============ HOW A PROJECT RUNS ============ -->
+	<section class="section">
+		<div class="container duo">
+			<div class="duo__aside">
+				<h2 class="statement">How a project runs</h2>
+			</div>
+			<ol class="rows steps">
+				{
+					steps.map((step) => (
+						<li data-reveal>
+							<h3 class="rows__term">{step.term}</h3>
+							<p class="rows__desc">{step.desc}</p>
+						</li>
+					))
+				}
+			</ol>
 		</div>
 	</section>
+
+	<CtaBand
+		title="Not sure where to start?"
+		lead="Most projects begin with one conversation. Tell us where the brand is today and we will suggest the first step."
+		tone="olive"
+	/>
 </SiteLayout>
 
 <style>
-	.service-row {
-		scroll-margin-top: 1.5rem;
+	.services__statement {
+		max-width: 13ch;
 	}
-	.service-row__grid {
+	.services__jump {
+		color: inherit;
+		text-underline-offset: 0.2em;
+	}
+	.services__jump:hover {
+		color: var(--c-oxblood);
+	}
+
+	/* ---------- one service: text beside a pinned, cycling photo ---------- */
+	.svc {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: clamp(1.5rem, 5vw, 4rem);
-		align-items: center;
+		scroll-margin-top: 0;
 	}
-	.service-row--rev .service-row__media {
-		order: 2;
+	.svc--flip .svc__media {
+		order: -1;
 	}
-	.service-row__media {
-		aspect-ratio: 4 / 3;
-		height: 100%;
-		min-height: 320px;
+	.svc__text {
+		display: grid;
+		align-content: start;
+		gap: clamp(1.5rem, 2.6vw, 2.5rem);
+		padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) clamp(3rem, 6vw, 6rem);
 	}
-	.service-row__desc {
-		max-width: 46ch;
-		margin-bottom: 1.5rem;
+	.svc__intro {
+		display: grid;
+		gap: 0.75rem;
 	}
-	.service-row .taglist {
-		color: color-mix(in oklab, var(--theme-on-bg) 65%, transparent);
+	.svc__tagline {
+		max-width: 20ch;
 	}
-	.cta__inner {
-		text-align: center;
+	.svc__body {
+		max-width: 48ch;
+		font-size: 1rem;
+	}
+	.svc__fit {
+		display: grid;
+		gap: 0.4rem;
 		max-width: 44ch;
-		margin-inline: auto;
+		font-size: 0.95rem;
+		margin: 0;
 	}
-	.cta__inner .section__title {
-		margin-bottom: 2rem;
+	.svc__sticky {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		display: flex;
+		flex-direction: column;
 	}
+	.svc :global(.svc__cycle) {
+		flex: 1;
+		min-height: 0;
+	}
+
+	/* ---------- numbered steps ---------- */
+	.steps {
+		counter-reset: step;
+	}
+	.steps > li {
+		counter-increment: step;
+		grid-template-columns: 2.5rem minmax(0, 2fr) minmax(0, 3fr);
+	}
+	.steps > li::before {
+		content: counter(step, decimal-leading-zero);
+		font-size: 0.76rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		color: var(--c-oxblood);
+	}
+	.steps :global(.rows__term) {
+		font-family: var(--theme-font-family-serif);
+	}
+
 	@media (max-width: 900px) {
-		.service-row__grid {
+		.svc {
 			grid-template-columns: 1fr;
 		}
-		.service-row--rev .service-row__media {
-			order: 0;
+		.svc__media,
+		.svc--flip .svc__media {
+			order: -1;
+		}
+		.svc__sticky {
+			position: static;
+			height: auto;
+		}
+		.svc :global(.svc__cycle) {
+			flex: none;
+			aspect-ratio: 4 / 5;
+		}
+		.steps > li {
+			grid-template-columns: 2.5rem minmax(0, 1fr);
+		}
+		.steps > li .rows__desc {
+			grid-column: 2;
 		}
 	}
 </style>

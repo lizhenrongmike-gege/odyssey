@@ -1,0 +1,36 @@
+---
+// A photo frame that slowly cross-fades through a few images.
+// The first image shows without JavaScript; the motion script lives in SiteLayout.
+export interface CycleImage {
+	src: string;
+	alt: string;
+}
+export interface Props {
+	images: CycleImage[];
+	class?: string;
+	dots?: boolean;
+	eager?: boolean;
+}
+const { images, class: className, dots = false, eager = false } = Astro.props;
+---
+
+<div class:list={['cycle', className]} data-cycle>
+	{
+		images.map((image, index) => (
+			<img
+				class:list={['cycle__img', { 'is-active': index === 0 }]}
+				src={image.src}
+				alt={image.alt}
+				loading={eager && index === 0 ? 'eager' : 'lazy'}
+				decoding="async"
+			/>
+		))
+	}
+	{
+		dots && images.length > 1 && (
+			<div class="cycle__dots" aria-hidden="true">
+				{images.map((_, index) => <span class:list={[{ 'is-active': index === 0 }]} />)}
+			</div>
+		)
+	}
+</div>

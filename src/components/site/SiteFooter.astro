@@ -1,55 +1,100 @@
 ---
 import settings from '../../config/settings.js';
+import Wordmark from './Wordmark.astro';
 const { business } = settings;
 const year = new Date().getFullYear();
+
+const columns = [
+	{
+		title: 'The studio',
+		links: [
+			{ label: 'About', href: '/about' },
+			{ label: 'Services', href: '/services' },
+			{ label: 'Work', href: '/work' },
+			{ label: 'Team', href: '/team' },
+		],
+	},
+	{
+		title: 'Get in touch',
+		links: [
+			{ label: 'Book a discovery call', href: '/contact' },
+			{ label: business.email, href: `mailto:${business.email}` },
+			{ label: business.phone, href: `tel:${business.phoneHref}` },
+		],
+	},
+	{
+		title: 'Legal',
+		links: [
+			{ label: 'Privacy Policy', href: '/privacy' },
+			{ label: 'Terms of Service', href: '/terms' },
+			{ label: 'Data Deletion', href: '/data-deletion' },
+		],
+	},
+];
 ---
 
-<footer class="site-footer">
-	<div class="container site-footer__grid">
-		<span class="site-footer__brand">CILO MEDIA STUDIO</span>
-		<nav class="site-footer__links" aria-label="Footer">
-			<!-- TODO: real Instagram + LinkedIn URLs -->
-			<a href="#">Instagram</a>
-			<a href="#">LinkedIn</a>
-			<a href={`mailto:${business.email}`}>Email</a>
-		</nav>
-		<span class="site-footer__loc">Burlingame, California</span>
-		<span class="site-footer__copy">© {year} CILO MEDIA STUDIO LLC. All rights reserved.</span>
+<footer class="site-footer tone tone-cream">
+	<Wordmark />
+	<p class="site-footer__line caps">Brand and marketing studio · San Francisco Bay Area</p>
+	<div class="site-footer__cols">
+		{
+			columns.map((column) => (
+				<div class="site-footer__col">
+					<h2 class="caps site-footer__title">{column.title}</h2>
+					<ul>
+						{column.links.map((link) => (
+							<li>
+								<a class="arrow" href={link.href}>
+									{link.label} <span aria-hidden="true">→</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
 	</div>
+	<!-- TODO: add real Instagram / LinkedIn links here once the profile URLs are confirmed. -->
+	<p class="site-footer__base">
+		<span>© {year} {settings.name}. All rights reserved.</span>
+		<span>Burlingame, California</span>
+	</p>
 </footer>
 
 <style>
 	.site-footer {
-		padding: clamp(2.5rem, 6vw, 4rem) 0;
-		border-top: 1px solid var(--theme-on-bg);
+		padding: clamp(1rem, 2vw, 1.75rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
 	}
-	.site-footer__grid {
+	.site-footer__line {
+		color: var(--c-oxblood);
+		margin: clamp(0.6rem, 1.2vw, 1rem) 0 clamp(3rem, 7vw, 6rem);
+	}
+	.site-footer__cols {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 2rem clamp(1.5rem, 4vw, 4rem);
+		padding-top: 1.25rem;
+		border-top: 1px solid color-mix(in oklab, var(--c-ink) 30%, transparent);
+	}
+	.site-footer__title {
+		font-family: var(--theme-font-family-sans);
+		color: var(--c-oxblood);
+		margin: 0 0 0.9rem;
+	}
+	.site-footer__col ul {
+		display: grid;
+		gap: 0.55rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.site-footer__base {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
 		justify-content: space-between;
-		gap: 1rem 2rem;
-	}
-	.site-footer__brand {
-		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: -0.02em;
-	}
-	.site-footer__links {
-		display: flex;
-		gap: 1.5rem;
-	}
-	.site-footer__links a {
-		color: var(--theme-on-bg);
-		text-decoration: none;
-		transition: color var(--theme-transition);
-	}
-	.site-footer__links a:hover {
-		color: var(--theme-primary);
-	}
-	.site-footer__loc,
-	.site-footer__copy {
-		font-size: 0.85rem;
-		color: color-mix(in oklab, var(--theme-on-bg) 60%, transparent);
+		gap: 0.5rem 2rem;
+		margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+		font-size: 0.8rem;
+		color: color-mix(in oklab, var(--c-ink) 78%, transparent);
 	}
 </style>

@@ -1,499 +1,340 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import MediaCycle from '../components/site/MediaCycle.astro';
+import CtaBand from '../components/site/CtaBand.astro';
 import { getCollection } from 'astro:content';
 
 const seo = {
 	title: 'CILO MEDIA STUDIO — Helping Brands Grow with Clarity',
 	description:
-		'CILO MEDIA STUDIO is a brand and marketing studio helping ambitious brands grow with clarity — strategy, content, and growth.',
+		'CILO MEDIA STUDIO is a Bay Area brand and marketing studio. Brand strategy, photography and video, and social marketing from one team.',
 };
 
-const services = [
-	{
-		name: 'Build',
-		slug: 'build',
-		subtitle: 'Build a strong foundation.',
-		tags: ['Brand Strategy', 'Positioning', 'Messaging', 'Creative Direction'],
-	},
-	{
-		name: 'Create',
-		slug: 'create',
-		subtitle: 'Bring ideas to life.',
-		tags: ['Photography', 'Videography', 'Content Production', 'Creative Assets'],
-	},
-	{
-		name: 'Grow',
-		slug: 'grow',
-		subtitle: 'Turn strategy into momentum.',
-		tags: ['Marketing', 'SEO', 'Campaigns', 'Social Media', 'Creator Partnerships'],
-	},
+const IMG = '/assets/images/cilo';
+
+const heroImages = [
+	{ src: `${IMG}/hero/hero-1.jpg`, alt: 'A bright kitchen with a veined stone island and fluted oak cabinetry' },
+	{ src: `${IMG}/hero/hero-2.jpg`, alt: 'Guests raising glasses of sparkling wine at an outdoor brand event' },
+	{ src: `${IMG}/hero/hero-3.jpg`, alt: 'A Korean barbecue table set with sliced meats and side dishes' },
+	{ src: `${IMG}/hero/hero-4.jpg`, alt: 'Layered milk-tea desserts in branded cups on a counter' },
 ];
 
-const projects = (await getCollection('projects')).sort(
-	(a, b) => a.data.order - b.data.order
-);
+// What the studio offers, each linked to its section on the Services page.
+const offerings = [
+	{ name: 'Brand Strategy', href: '/services#build' },
+	{ name: 'Photography & Video', href: '/services#create' },
+	{ name: 'Social Media', href: '/services#grow' },
+	{ name: 'Creator Partnerships', href: '/services#grow' },
+	{ name: 'Campaigns & Search', href: '/services#grow' },
+];
+
+const offeringImages = [
+	{ src: `${IMG}/about/about-2.jpg`, alt: 'A double-exposure portrait in deep blue light' },
+	{ src: `${IMG}/services/build-3.jpg`, alt: 'Fluted oak paneling under a pale stone counter' },
+	{ src: `${IMG}/team/studio-2.jpg`, alt: 'Film lights on stands in a studio' },
+];
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Clients the studio is cleared to name.
+const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 ---
 
 <SiteLayout seo={seo}>
-	<!-- ============ HERO (full-bleed) ============ -->
-	<section class="hero" id="top">
-		<video
-			class="hero__bg"
-			autoplay
-			muted
-			loop
-			playsinline
-			poster="/assets/images/cilo/hero/hero-poster.jpg"
-		>
-			<source src="/assets/images/cilo/hero/hero-reel.mp4" type="video/mp4" />
-		</video>
-		<div class="hero__scrim"></div>
-		<div class="hero__inner">
-			<h1 class="hero__headline">Helping Brands Grow with Clarity.</h1>
-			<p class="hero__sub">
-				Strategy. Content. Growth. Thoughtful marketing for brands ready to scale.
-			</p>
-			<div class="hero__cta">
-				<a class="btn btn--primary" href="/contact">Book a Discovery Call</a>
-				<a class="btn btn--ghost" href="/work">View Our Work</a>
+	<!-- ============ HERO: cycling photos | colour panel ============ -->
+	<section class="split-hero" id="top">
+		<MediaCycle class="split-hero__media" images={heroImages} dots eager />
+		<div class="split-hero__panel tone tone-butter">
+			<h1 class="statement statement--xl hero__statement">Helping brands grow with <em>clarity.</em></h1>
+			<div class="split-hero__foot">
+				<p class="copy">
+					CILO is a Bay Area studio for brand strategy, photography and video, and
+					social marketing.
+				</p>
+				<div class="split-hero__links">
+					<a class="btn btn--tone" href="/contact">Book a Discovery Call</a>
+					<a class="arrow" href="/work">View our work <span aria-hidden="true">→</span></a>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ============ WHY CILO ============ -->
-	<section class="section" id="about">
-		<div class="container split">
-			<div class="split__aside">
-				<h2 class="section__title">Why CILO</h2>
-			</div>
-			<div class="split__body prose">
-				<p class="lead">
-					We partner with ambitious brands ready for their next stage of growth.
-				</p>
-				<p>
-					Growth doesn't happen by accident. It happens when a brand has a clear
-					identity, a compelling story, and the right strategy to connect with the
-					people who matter.
-				</p>
-				<p>
-					At CILO, we help businesses define who they are, communicate what makes
-					them different, and turn thoughtful marketing into long-term brand
-					growth.
-				</p>
-				<a class="arrow" href="/about">More about us <span aria-hidden="true">→</span></a>
-			</div>
-		</div>
-	</section>
-
-	<!-- ============ SERVICES (three full-height clickable panels) ============ -->
-	<section class="services" id="services" aria-label="Services">
-		{
-			services.map((s) => (
-				<a class="panel" href={`/services#${s.slug}`}>
-					<div
-						class="panel__media media-ph"
-						style={`background-image:url('/assets/images/cilo/services/${s.slug}.jpg')`}
+	<!-- ============ APPROACH: panels that slide sideways on scroll ============ -->
+	<section class="glide" data-glide aria-label="How we think about brand growth">
+		<div class="glide__pin">
+			<div class="glide__track">
+				<article class="glide__panel glide__text tone tone-oxblood">
+					<h2 class="statement">Most brands don't need more content. They need to be clear.</h2>
+					<p class="copy">
+						We work with restaurants, shops, clinics and growing consumer brands.
+						First we get the story straight: who it's for and what it should say.
+						Then we make the photos, films and posts that say it.
+					</p>
+				</article>
+				<div class="glide__panel glide__photo">
+					<img
+						src={`${IMG}/services/create-1.jpg`}
+						alt="Chopsticks lifting a slice of vegetable pancake against a black background"
+						loading="lazy"
+						decoding="async"
 					/>
-					<div class="panel__content">
-						<h3 class="panel__name">{s.name}</h3>
-						<p class="panel__subtitle">{s.subtitle}</p>
-						<ul class="taglist">
-							{s.tags.map((t) => <li>{t}</li>)}
-						</ul>
-						<span class="arrow">Explore <span aria-hidden="true">→</span></span>
-					</div>
-				</a>
-			))
-		}
+					<a class="linkbar tone tone-periwinkle" href="/services">
+						View our services <span aria-hidden="true">→</span>
+					</a>
+				</div>
+				<article class="glide__panel glide__text tone tone-sage">
+					<h2 class="statement">One team, from the first idea to the post that goes live.</h2>
+					<p class="copy">
+						The plan, the camera and the posting calendar sit with the same people.
+						Nothing gets lost between an agency, a photographer and a freelancer,
+						and your brand looks like itself everywhere it shows up.
+					</p>
+				</article>
+				<div class="glide__panel glide__photo">
+					<img
+						src={`${IMG}/about/about-3.jpg`}
+						alt="A woman in a patterned dress dancing in a field at golden hour"
+						loading="lazy"
+						decoding="async"
+					/>
+					<a class="linkbar tone tone-olive" href="/about">
+						About us <span aria-hidden="true">→</span>
+					</a>
+				</div>
+			</div>
+		</div>
 	</section>
 
-	<!-- ============ SELECTED WORK (pinned scroll) ============ -->
-	<section class="work" id="work">
-		<div class="work__grid">
-			<div class="work__aside">
-				<h2 class="section__title">Selected Work</h2>
+	<!-- ============ WHAT WE DO ============ -->
+	<section class="section offer tone tone-periwinkle" id="services">
+		<div class="container offer__grid">
+			<MediaCycle class="offer__media" images={offeringImages} />
+			<div class="offer__body">
+				<ul class="offer__list">
+					{
+						offerings.map((offering, index) => (
+							<li data-reveal style={`--reveal-delay:${index * 0.07}s`}>
+								<a href={offering.href}>{offering.name}</a>
+							</li>
+						))
+					}
+				</ul>
+				<a class="arrow offer__more" href="/services">See our services <span aria-hidden="true">→</span></a>
 			</div>
-			<div class="work__stack">
+		</div>
+	</section>
+
+	<!-- ============ SELECTED WORK ============ -->
+	<section class="section" id="work">
+		<div class="container">
+			<div class="work__head">
+				<h2 class="statement">Selected Work</h2>
+				<a class="arrow" href="/work">See more <span aria-hidden="true">→</span></a>
+			</div>
+			<div class="work__grid">
 				{
-					projects.map((p) => (
-						<a class="work__item" href={`/work/${p.slug}`}>
-							<div
-								class="work__media media-ph"
-								style={`background-image:url('/assets/images/cilo/work/${p.slug}.jpg')`}
-							/>
-							<div class="work__meta">
-								<h3 class="work__name">
-									{p.data.title} <span class="work__cat">— {p.data.category}</span>
-								</h3>
-								<p class="work__overview">
-									{p.data.summary} <em>(Case content pending)</em>
-								</p>
+					projects.map((project, index) => (
+						<a
+							class="work__item"
+							href={`/work/${project.slug}`}
+							data-reveal
+							style={`--reveal-delay:${index * 0.08}s`}
+						>
+							<div class="work__frame">
+								<img
+									src={`${IMG}/work/${project.slug}.jpg`}
+									alt={project.data.coverAlt}
+									width={project.data.coverWidth}
+									height={project.data.coverHeight}
+									loading="lazy"
+									decoding="async"
+								/>
 							</div>
+							<h3 class="caps work__name">{project.data.title}</h3>
+							<p class="work__cat">{project.data.category}</p>
 						</a>
 					))
 				}
 			</div>
 		</div>
-		<div class="container logobar">
-			<p class="logobar__label">Brands we've worked with</p>
-			<div class="logobar__grid">
-				{[1, 2, 3, 4, 5, 6].map((n) => (
-					<div
-						class="logo-ph"
-						style={`background-image:url('/assets/images/cilo/logos/logo-${n}.png')`}
-					/>
-				))}
-			</div>
-		</div>
 	</section>
 
-	<!-- ============ TEAM (teaser) ============ -->
-	<section class="section section--tight" id="team">
+	<!-- ============ BRANDS ============ -->
+	<section class="section brands tone tone-clay">
 		<div class="container">
-			<div class="team__head">
-				<h2 class="section__title">The Team Behind CILO</h2>
-				<p class="team__statement">
-					Great brands aren't built by one person. They're built by people who
-					share the same vision.
-				</p>
-				<a class="arrow" href="/team">Meet the team <span aria-hidden="true">→</span></a>
-			</div>
-		</div>
-		<div
-			class="team__media media-ph"
-			style="background-image:url('/assets/images/cilo/team/team-band.jpg')"
-		></div>
-	</section>
-
-	<!-- ============ TESTIMONIALS ============ -->
-	<section class="section" id="testimonials">
-		<div class="container">
-			<h2 class="section__title">Client Experiences</h2>
-			<div class="quotes">
+			<p class="caps brands__label">Brands we've worked with</p>
+			<ul class="brands__list">
 				{
-					[1, 2, 3].map((n) => (
-						<figure class="quote">
-							<blockquote>
-								“Testimonial {n} pending — real client quote goes here.”
-							</blockquote>
-							<figcaption>
-								<span class="quote__name">Client Name</span>
-								<span class="quote__brand">Brand / Title</span>
-							</figcaption>
-						</figure>
+					brands.map((brand, index) => (
+						<li data-reveal style={`--reveal-delay:${index * 0.08}s`}>
+							{brand}
+						</li>
 					))
 				}
-			</div>
+			</ul>
 		</div>
 	</section>
 
-	<!-- ============ CONTACT CTA (links to /contact) ============ -->
-	<section class="section section--cobalt cta">
-		<div class="container cta__inner">
-			<h2 class="section__title cta__title">Ready to Grow with Clarity?</h2>
-			<p class="cta__lead">
-				Tell us about your brand and where you want to go. Let's build something
-				that matters.
-			</p>
-			<a class="btn btn--onCobalt" href="/contact">Book a Discovery Call</a>
+	<!-- ============ TEAM ============ -->
+	<section class="split-hero split-hero--flip team" id="team">
+		<div class="split-hero__media" data-reveal="wipe">
+			<img
+				src={`${IMG}/team/team-band.jpg`}
+				alt="Cameras, monitors and lights set up for a studio video shoot"
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+		<div class="split-hero__panel tone tone-sage">
+			<div class="split-hero__top">
+				<h2 class="statement">The team behind CILO</h2>
+				<p class="copy">
+					Strategists, photographers, editors and social leads who plan the work
+					and then show up to make it.
+				</p>
+			</div>
+			<a class="arrow" href="/team">Meet the team <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
+
+	<CtaBand
+		title="Ready to grow with clarity?"
+		lead="Tell us about your brand and where you want it to go. The first call is a conversation, not a pitch."
+		tone="olive"
+	/>
 </SiteLayout>
 
 <style>
-	/* ---------- hero (full-bleed, full-height) ---------- */
-	.hero {
-		position: relative;
-		width: 100%;
-		min-height: clamp(560px, 90vh, 1080px);
-		display: flex;
-		align-items: flex-end;
-		overflow: hidden;
-	}
-	.hero__bg {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.hero__scrim {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, rgba(5, 7, 15, 0.25) 0%, rgba(5, 7, 15, 0.78) 100%);
-	}
-	.hero__inner {
-		position: relative;
-		width: 100%;
-		max-width: 1360px;
-		margin: 0 auto;
-		padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem);
-		color: #fff;
-	}
-	.hero__headline {
-		font-family: var(--theme-font-family-serif);
-		font-weight: 500;
-		font-size: clamp(2.8rem, 7vw, 6rem);
-		line-height: 1;
-		letter-spacing: -0.01em;
-		text-wrap: balance;
-		max-width: 16ch;
-		margin: 0 0 1.25rem;
-	}
-	.hero__sub {
-		font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-		max-width: 46ch;
-		margin: 0 0 2rem;
-		color: rgba(255, 255, 255, 0.86);
-	}
-	.hero__cta {
-		display: flex;
-		flex-wrap: wrap;
-	}
-	.hero__cta .btn + .btn {
-		margin-left: -1.5px;
+	.hero__statement {
+		max-width: 11ch;
 	}
 
-	/* ---------- SERVICES: three full-height panels ---------- */
-	.services {
+	/* ---------- what we do ---------- */
+	.offer__grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		min-height: 100vh;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+		gap: clamp(2rem, 8vw, 8rem);
+		align-items: center;
 	}
-	.panel {
-		position: relative;
-		display: flex;
-		align-items: flex-end;
-		min-height: 100vh;
-		color: #fff;
-		text-decoration: none;
-		overflow: hidden;
-		border-right: 1px solid rgba(255, 255, 255, 0.16);
+	.offer :global(.offer__media) {
+		aspect-ratio: 2 / 3;
+		max-width: 360px;
+		width: 100%;
 	}
-	.panel:last-child {
-		border-right: 0;
+	.offer__list {
+		display: grid;
+		gap: 0.2em;
+		margin: 0 0 clamp(2rem, 5vw, 4rem);
+		padding: 0;
+		list-style: none;
+		font-size: clamp(1.9rem, 3.6vw, 3.6rem);
+		line-height: 1.12;
+		letter-spacing: -0.02em;
 	}
-	.panel__media {
-		position: absolute;
-		inset: 0;
-	}
-	.panel__media::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.72));
-		transition: background var(--theme-transition);
-	}
-	.panel:hover .panel__media::before {
-		background: linear-gradient(
-			180deg,
-			color-mix(in oklab, var(--theme-primary) 30%, transparent),
-			color-mix(in oklab, var(--theme-primary) 85%, black)
-		);
-	}
-	.panel__content {
-		position: relative;
-		padding: clamp(1.5rem, 3vw, 2.5rem);
-	}
-	.panel__name {
+	/* Rows alternate between the grotesque and the serif. */
+	.offer__list li:nth-child(even) {
 		font-family: var(--theme-font-family-serif);
-		font-weight: 500;
-		font-size: clamp(2rem, 3.5vw, 3rem);
-		margin: 0 0 0.35rem;
+		font-weight: 300;
+		letter-spacing: -0.015em;
 	}
-	.panel__subtitle {
-		margin: 0 0 1.25rem;
-		color: rgba(255, 255, 255, 0.82);
+	.offer__list a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.35s var(--ease-out), padding-left 0.5s var(--ease-out);
 	}
-	.panel .taglist {
-		color: rgba(255, 255, 255, 0.72);
-		margin-bottom: 1.5rem;
+	.offer__list a:hover {
+		color: var(--c-paper);
+		padding-left: 0.3em;
 	}
-	.panel .arrow {
-		margin-top: 0;
+	.offer__body {
+		max-width: 46rem;
+	}
+	.offer__more {
+		display: flex;
+		margin-left: auto;
 	}
 
-	/* ---------- SELECTED WORK: pinned scroll ---------- */
-	.work {
-		padding: clamp(4rem, 10vw, 9rem) 0 0;
+	/* ---------- selected work ---------- */
+	.work__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1.5rem;
+		margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
 	}
 	.work__grid {
 		display: grid;
-		grid-template-columns: 38fr 62fr;
-	}
-	.work__aside .section__title {
-		position: sticky;
-		top: 0;
-		min-height: 100vh;
-		display: flex;
-		align-items: center;
-		margin: 0;
-		padding: 0 clamp(1.25rem, 4vw, 3rem);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(0.75rem, 1.6vw, 1.5rem);
+		align-items: start;
 	}
 	.work__item {
-		position: relative;
-		display: flex;
-		align-items: flex-end;
-		min-height: 100vh;
-		color: #fff;
+		display: block;
+		color: inherit;
 		text-decoration: none;
 	}
-	.work__media {
-		position: absolute;
-		inset: 0;
+	.work__frame {
+		overflow: hidden;
+		margin-bottom: 0.9rem;
 	}
-	.work__media::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.72));
+	.work__frame img {
+		width: 100%;
+		height: auto;
+		transition: transform 1.2s var(--ease-out);
 	}
-	.work__meta {
-		position: relative;
-		padding: clamp(1.5rem, 4vw, 3rem);
-		max-width: 40ch;
+	.work__item:hover .work__frame img {
+		transform: scale(1.05);
 	}
 	.work__name {
-		font-family: var(--theme-font-family-serif);
-		font-weight: 500;
-		font-size: clamp(1.8rem, 3vw, 2.6rem);
-		margin: 0 0 0.5rem;
+		font-family: var(--theme-font-family-sans);
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+		margin: 0 0 0.25rem;
 	}
 	.work__cat {
-		color: rgba(255, 255, 255, 0.7);
-	}
-	.work__overview {
+		font-size: 0.85rem;
 		margin: 0;
-		color: rgba(255, 255, 255, 0.82);
-	}
-	.work__overview em {
-		color: rgba(255, 255, 255, 0.55);
-	}
-	.logobar {
-		padding-top: clamp(3rem, 7vw, 6rem);
-	}
-	.logobar__label {
-		font-size: 0.8rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: color-mix(in oklab, var(--theme-on-bg) 60%, transparent);
-		margin-bottom: 1.5rem;
-	}
-	.logobar__grid {
-		display: grid;
-		grid-template-columns: repeat(6, 1fr);
-		gap: 1px;
-		background: color-mix(in oklab, var(--theme-on-bg) 12%, transparent);
-		border: 1px solid color-mix(in oklab, var(--theme-on-bg) 12%, transparent);
-	}
-	.logo-ph {
-		aspect-ratio: 3 / 1.4;
-		background-color: var(--theme-bg);
-		background-size: contain;
-		background-repeat: no-repeat;
-		background-position: center;
-		background-origin: content-box;
-		padding: clamp(0.75rem, 1.5vw, 1.25rem);
-		display: grid;
-		place-items: center;
-	}
-	.logo-ph::after {
-		content: attr(data-label);
-		font-size: 0.7rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: color-mix(in oklab, var(--theme-on-bg) 40%, transparent);
 	}
 
-	/* ---------- TEAM ---------- */
-	.team__statement {
-		font-family: var(--theme-font-family-serif);
-		font-weight: 500;
-		font-size: clamp(1.3rem, 2.2vw, 2rem);
-		line-height: 1.25;
-		max-width: 30ch;
+	/* ---------- brands ---------- */
+	.brands__label {
 		margin-bottom: 1.5rem;
 	}
-	.team__media {
-		width: 100%;
-		aspect-ratio: 16 / 7;
-		margin-top: clamp(2.5rem, 6vw, 5rem);
-	}
-
-	/* ---------- TESTIMONIALS ---------- */
-	.quotes {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 1px;
-		background: color-mix(in oklab, var(--theme-on-bg) 14%, transparent);
-		border-block: 1px solid color-mix(in oklab, var(--theme-on-bg) 14%, transparent);
-	}
-	.quote {
-		margin: 0;
-		padding: clamp(1.5rem, 3vw, 2.5rem);
-		background: var(--theme-bg);
-	}
-	.quote blockquote {
-		font-family: var(--theme-font-family-serif);
-		font-size: clamp(1.15rem, 1.7vw, 1.5rem);
-		line-height: 1.35;
-		margin: 0 0 1.5rem;
-		padding: 0;
-		border: 0;
-	}
-	.quote figcaption {
+	.brands__list {
 		display: flex;
-		flex-direction: column;
-		font-size: 0.9rem;
-	}
-	.quote__name {
-		font-weight: 600;
-	}
-	.quote__brand {
-		color: color-mix(in oklab, var(--theme-on-bg) 60%, transparent);
-	}
-
-	/* ---------- CONTACT CTA ---------- */
-	.cta__inner {
-		text-align: center;
-		max-width: 44ch;
-		margin-inline: auto;
-	}
-	.cta__title {
-		margin-bottom: 1rem;
-	}
-	.cta__lead {
-		margin: 0 auto 2rem;
-		color: rgba(255, 255, 255, 0.85);
+		flex-wrap: wrap;
+		gap: 0.2rem clamp(1.5rem, 5vw, 5rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--theme-font-family-serif);
+		font-weight: 300;
+		font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+		line-height: 1.1;
+		letter-spacing: -0.015em;
 	}
 
-	/* ---------- responsive ---------- */
+	/* ---------- team ---------- */
+	.team {
+		min-height: clamp(460px, 70vh, 780px);
+	}
+
 	@media (max-width: 900px) {
-		.services {
+		.offer__grid {
 			grid-template-columns: 1fr;
-			min-height: 0;
 		}
-		.panel {
-			min-height: 78vh;
-			border-right: 0;
-			border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+		.offer :global(.offer__media) {
+			max-width: 240px;
 		}
 		.work__grid {
-			grid-template-columns: 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.5rem 1rem;
 		}
-		.work__aside .section__title {
-			position: static;
-			min-height: 0;
-			padding: 0 clamp(1.25rem, 4vw, 3rem) 2rem;
-		}
-		.work__item {
-			min-height: 72vh;
-		}
-		.quotes {
-			grid-template-columns: 1fr;
-		}
-		.logobar__grid {
-			grid-template-columns: repeat(3, 1fr);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.work__frame img,
+		.offer__list a {
+			transition: none;
 		}
 	}
 </style>

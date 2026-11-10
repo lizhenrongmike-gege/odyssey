@@ -1,34 +1,51 @@
 # Design
 
 ## Theme
-Modern, social-first marketing agency. A light, restrained warm-neutral base carries a single high-energy cobalt accent and a bold geometric display face. Soft, generously rounded surfaces; airy spacing; subtle, purposeful motion. Not cream-and-slate, not monochrome-traditional.
+A Bay Area brand and marketing studio whose site is built from fields of muted
+colour, full-bleed photography and light serif statements. The reference for the
+design language is coastalcollectivemarketing.com (language only: none of its
+copy or images). Square corners everywhere. Tokens live in
+`src/styles/theme.css`; shared patterns in `src/styles/site.css`.
 
 ## Color
-Tokens in `src/styles/theme.css` (OKLCH). Strategy: **Restrained+** — neutral base, one committed accent used deliberately on CTAs, links/hover, and a soft hero glow.
-- Background: near-white, whisper of warmth — `oklch(0.992 0.004 95)`
-- Ink: soft near-black, faint cool — `oklch(0.24 0.012 264)`
-- Accent / primary (CTAs, links, highlight): electric cobalt — `oklch(0.5 0.21 264)`; hover `oklch(0.44 0.22 264)`; on-accent `#fff` (white text ≥4.5:1)
-- Accent-soft (hero glow): `oklch(0.5 0.21 264 / 0.14)`
-- Surface-1 (cards, footer): `oklch(0.965 0.006 95)`
-- Surface-2 (tint): `oklch(0.95 0.04 264)`
+Strategy: **full palette, one colour block per section**, all muted. Type is
+simply ink on the light blocks and paper on the dark ones.
+- Page: paper `#faf8f3` · Ink `#1f1c1a`
+- Light blocks: cream `#f0e6cf`, butter `#efdc8c`, sage `#bfc5a6`, clay `#cba387`, periwinkle `#8e9bd0`
+- Dark blocks: oxblood `#7a352f`, olive `#636a3c`, night `#1e1b19`
+- Primary button / accent: oxblood. No cobalt.
+- Use `class="tone tone-<name>"` on a section; children read `--tone-bg`,
+  `--tone-fg`, `--tone-accent`. All text pairings pass WCAG AA.
 
 ## Typography
-- Display / headings / logo: **Clash Display** (600/700), Fontshare. Negative tracking on headings; `text-wrap: balance`.
-- Body / UI: **General Sans** (400/500/600), Fontshare. `text-wrap: pretty` on prose.
-- Scale: existing fluid `clamp()` scale (~1.25 ratio). Body `line-height: 1.65`; headings `1.1`.
-- (Both fonts are deliberately off the AI-monoculture reflex list — no Inter/Syne/Plus Jakarta/Fraunces.)
+- Statements: **Boska** Light 300 (Fontshare), italic for a single emphasised
+  word; Regular 400 below ~2rem so the hairlines hold. Class `.statement`
+  (`--xl`, `--sm`). Set modestly (about 3.5rem), high in the block, with air
+  below. Never above 5rem.
+- Everything else: `'Neue Haas Grotesk Text', 'Helvetica Neue', Arial`. Body
+  about 16–17px, line-height 1.45–1.5; small caps labels `.caps`.
+- Wordmark: the heavy grotesque, drawn as SVG text stretched edge to edge
+  (`Wordmark.astro`), in the header and again in the footer.
 
-## Imagery
-Real, vibrant, license-free photography (Unsplash) in `public/assets/images/cilo/`:
-- `hero.jpg` — a plated dish at a lively candlelit restaurant table (homepage hero).
-- `about.jpg` — an energetic team moment over a laptop (About).
-Rounded corners via `--theme-shape-radius`; soft drop shadow on the hero image. Swap with branded shots later (drop into the same folder).
-
-## Components & Layout
-- Buttons: cobalt primary (rounded), text "unelevated" secondary; hover lift + color/shadow transition; secondary turns accent on hover.
-- Hero: two-column; headline sits over a soft radial cobalt glow; balanced CTA row (`gap: 1rem`).
-- Services: three soft cards on a hairline border; hover lift + accent border.
-- Prose/content links: cobalt, underline, accent-darken on hover (scoped to `#page`, so nav/footer keep their own styling). Nav + footer links go cobalt on hover.
+## Layout patterns
+- **Photo | colour panel** (`.split-hero`): page tops and the home team block.
+  Statement at the top of the panel, a quiet arrow link or details at the bottom.
+- **Heading left | body right** (`.duo`): About and Team intros, process, principles.
+- **Ruled rows** (`.rows`): serif term + small description, hairline between rows.
+- **Link bar** (`.linkbar`): uppercase link on a colour strip under a photo.
+- **Project bar** (`.pbar`): colour block with title and link, a slice of the cover photo on the right.
+- **Colour tiles** (About): square blocks, title top-left, link bottom-right.
+- Lists that alternate the grotesque and the serif row by row (home services, About sectors).
 
 ## Motion
-Subtle and purposeful: one-time hero fade-up on load (text, then image); button + card hover lift. All auto-disabled under `prefers-reduced-motion` via reset.css. No scroll-triggered section reveals.
+All motion is added by the script in `SiteLayout.astro` and is off under
+`prefers-reduced-motion`; every page is complete without it.
+- Photos that cross-fade through a few frames with a slow zoom (`MediaCycle.astro`).
+- Home: panels that slide sideways while the page scrolls (`.glide`); stacked on phones.
+- Services: text scrolls past a pinned photo.
+- About: a drifting strip of photos (`Reel.astro`), paused on hover.
+- Scroll reveals: text rises in, photos wipe open from the top (`data-reveal`).
+
+## Imagery
+Only the studio's own photographs (see `IMAGE-MAP.md`). Real `<img>` elements
+with descriptive alt text, lazy-loaded below the fold.

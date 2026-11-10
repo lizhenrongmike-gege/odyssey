@@ -1,40 +1,23 @@
 ---
-import { Header, Button, Footer } from '@components/odyssey-theme';
+// Layout for the text pages (privacy, terms, data deletion, thank-you, 404).
+// Same header and footer as the rest of the site; the `#page` wrapper keeps
+// the prose link styles from typography.css.
 import Layout from './Base.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import type { Props as BaseHeadProps } from '../components/head/BaseHead.astro';
-import Logo from '../components/Logo.astro';
-import settings from '../config/settings';
-import { footerLists, footerSocials } from '../config/footer';
-
 
 export interface Props {
 	seo?: BaseHeadProps;
 }
 
-import { nav } from '../config/nav.js';
-
 const { seo } = Astro.props as Props;
 ---
 
 <Layout seo={seo}>
-	<Header rightMenu navData={nav} slot="header">
-		<span slot="logo">
-			<Logo />
-		</span>
-		<Button slot="action-item" href="/company/contact">Book a call</Button>
-	</Header>
+	<SiteHeader slot="header" />
 	<div id="page">
 		<slot />
 	</div>
-	<Footer
-		slot="footer"
-		background="var(--theme-surface-1)"
-		color="var(--theme-on-surface-1)"
-		footerLists={footerLists}
-    footerSocials={footerSocials}
-		copyrightName={settings.name}
-    showPlug={settings.showPlug}
-	>
-		<Logo slot="logo" />
-	</Footer>
+	<SiteFooter slot="footer" />
 </Layout>
