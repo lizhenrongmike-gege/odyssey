@@ -4,57 +4,102 @@ import MediaCycle from '../components/site/MediaCycle.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import { getCollection } from 'astro:content';
 
+import { services } from '../config/services.js';
+
 const seo = {
 	title: 'CILO MEDIA STUDIO — Helping Brands Grow with Clarity',
 	description:
-		'CILO MEDIA STUDIO is a Bay Area brand and marketing studio. Brand strategy, photography and video, and social marketing from one team.',
+		'CILO MEDIA STUDIO is a Bay Area brand and marketing studio. Social media operation, paid ads, content filming and creator partnerships from one team.',
 };
 
 const IMG = '/assets/images/cilo';
 
-const heroImages = [
-	{ src: `${IMG}/hero/hero-1.jpg`, alt: 'A bright kitchen with a veined stone island and fluted oak cabinetry' },
-	{ src: `${IMG}/hero/hero-2.jpg`, alt: 'Guests raising glasses of sparkling wine at an outdoor brand event' },
-	{ src: `${IMG}/hero/hero-3.jpg`, alt: 'A Korean barbecue table set with sliced meats and side dishes' },
-	{ src: `${IMG}/hero/hero-4.jpg`, alt: 'Layered milk-tea desserts in branded cups on a counter' },
-];
+// Hero: one photo shown whole across the page, with the words set on it.
+const heroImage = {
+	src: `${IMG}/hero/hero-studio.jpg`,
+	alt: 'An empty folding chair on a grey paper backdrop in a dark studio, lit by a large softbox, with a boom microphone overhead',
+	width: 2400,
+	height: 1601,
+};
 
-// What the studio offers, each linked to its section on the Services page.
-const offerings = [
-	{ name: 'Brand Strategy', href: '/services#build' },
-	{ name: 'Photography & Video', href: '/services#create' },
-	{ name: 'Social Media', href: '/services#grow' },
-	{ name: 'Creator Partnerships', href: '/services#grow' },
-	{ name: 'Campaigns & Search', href: '/services#grow' },
-];
-
+// Photo for the tall panel beside the list of services. One image for now;
+// add more lines and the panel cross-fades through them.
 const offeringImages = [
-	{ src: `${IMG}/about/about-2.jpg`, alt: 'A double-exposure portrait in deep blue light' },
-	{ src: `${IMG}/services/build-3.jpg`, alt: 'Fluted oak paneling under a pale stone counter' },
-	{ src: `${IMG}/team/studio-2.jpg`, alt: 'Film lights on stands in a studio' },
+	{ src: `${IMG}/home/wall-light.jpg`, alt: 'Warm dappled sunlight and leaf shadows on a pale wall' },
 ];
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
-// Clients the studio is cleared to name.
-const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
+// Brands shown in the rolling logo strip, in this order. Each logo is a file in
+// public/assets/images/cilo/logos/<logo>.jpg and must have a plain white
+// background: the white is blended away so the logo sits on the page itself.
+// TODO(client): Tea Hut, Christina, R-Tech and Beta University were listed here
+// by name before; add a line for each once a logo file is supplied.
+const brands: { name: string; logo: string }[] = [
+	{ name: 'Teawood Cafe', logo: 'teawood-cafe' },
+	{ name: 'Mutanke BBQ', logo: 'mutanke-bbq' },
+	{ name: 'Kitty Noodle & Shokudo', logo: 'kitty-noodle-shokudo' },
+	{ name: 'Sparkle', logo: 'sparkle' },
+	{ name: '鲔屋', logo: 'tuna-house' },
+	{ name: 'Shuyi Grass Jelly & Tea', logo: 'shuyi' },
+	{ name: 'Noriega Cafe', logo: 'noriega-cafe' },
+	{ name: 'AKCD', logo: 'akcd' },
+	{ name: 'Suo La Mian Xian', logo: 'suo-la-mian-xian' },
+	{ name: 'UG Construction Group', logo: 'ug-construction-group' },
+	{ name: 'Gui Taste', logo: 'gui-taste' },
+	{ name: 'Saigon Seafood Harbor', logo: 'saigon-seafood-harbor' },
+	{ name: 'Feiteng Bilingual Tutoring Center', logo: 'feiteng-tutoring' },
+	// TODO(client): brand name for this logo (used as the image description)
+	{ name: 'B monogram logo', logo: 'b-monogram' },
+	{ name: 'Cơm Tấm Bros', logo: 'com-tam-bros' },
+];
+
+// Photos for the team section, cross-faded in this order.
+// TODO(client): stand-in images supplied 13 Dec; swap for the photographer's shots.
+const teamImages = [
+	{
+		src: `${IMG}/team/cafe-shoot.jpg`,
+		alt: 'Two people filming a dessert and an iced coffee at a café table, one with a camera and one with a phone on a gimbal',
+		position: 'center 35%',
+	},
+	{
+		src: `${IMG}/team/event-filming.jpg`,
+		alt: 'A videographer in a CILO Media Studio T-shirt filming a speaker at an anniversary banquet',
+		position: 'center 40%',
+	},
+	{
+		src: `${IMG}/team/opening-day.jpg`,
+		alt: 'A camera crew filming a ribbon-cutting outside a shop on its opening day',
+		position: 'center 45%',
+	},
+];
+
+// The team by function (no personal photos). TODO(review copy)
+const teams = ['Operations', 'Strategy & Content', 'Performance / Paid Ads'];
 ---
 
 <SiteLayout seo={seo}>
-	<!-- ============ HERO: cycling photos | colour panel ============ -->
-	<section class="split-hero" id="top">
-		<MediaCycle class="split-hero__media" images={heroImages} dots eager />
-		<div class="split-hero__panel tone tone-butter">
+	<!-- ============ HERO: one full-width photo, words set on it ============ -->
+	<section class="hero" id="top">
+		<img
+			class="hero__img"
+			src={heroImage.src}
+			alt={heroImage.alt}
+			width={heroImage.width}
+			height={heroImage.height}
+			loading="eager"
+			decoding="async"
+			fetchpriority="high"
+		/>
+		<div class="hero__words">
 			<h1 class="statement statement--xl hero__statement">Helping brands grow with <em>clarity.</em></h1>
-			<div class="split-hero__foot">
-				<p class="copy">
-					CILO is a Bay Area studio for brand strategy, photography and video, and
-					social marketing.
-				</p>
-				<div class="split-hero__links">
-					<a class="btn btn--tone" href="/contact">Book a Discovery Call</a>
-					<a class="arrow" href="/work">View our work <span aria-hidden="true">→</span></a>
-				</div>
+			<p class="caps hero__line">
+				<span>Social media · Paid ads</span>
+				<span>Content filming · Creator partnerships</span>
+			</p>
+			<div class="hero__links">
+				<a class="btn btn--tone" href="/contact">Book a Discovery Call</a>
+				<a class="arrow" href="/work">View our work <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 	</section>
@@ -68,13 +113,13 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 					<p class="copy">
 						We work with restaurants, shops, clinics and growing consumer brands.
 						First we get the story straight: who it's for and what it should say.
-						Then we make the photos, films and posts that say it.
+						Then we make the photos, films, posts and ads that say it.
 					</p>
 				</article>
 				<div class="glide__panel glide__photo">
 					<img
-						src={`${IMG}/services/create-1.jpg`}
-						alt="Chopsticks lifting a slice of vegetable pancake against a black background"
+						src={`${IMG}/home/light-flowers.jpg`}
+						alt="Sunlight refracted into glowing, flower-like outlines on a dark wall"
 						loading="lazy"
 						decoding="async"
 					/>
@@ -105,27 +150,28 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 		</div>
 	</section>
 
-	<!-- ============ WHAT WE DO ============ -->
-	<section class="section offer tone tone-periwinkle" id="services">
-		<div class="container offer__grid">
-			<MediaCycle class="offer__media" images={offeringImages} />
-			<div class="offer__body">
-				<ul class="offer__list">
-					{
-						offerings.map((offering, index) => (
-							<li data-reveal style={`--reveal-delay:${index * 0.07}s`}>
-								<a href={offering.href}>{offering.name}</a>
-							</li>
-						))
-					}
-				</ul>
-				<a class="arrow offer__more" href="/services">See our services <span aria-hidden="true">→</span></a>
-			</div>
+	<!-- ============ WHAT WE DO: tall photo panel (a third of the page) | services ============ -->
+	<section class="offer tone tone-slate" id="services">
+		<MediaCycle class="offer__media" images={offeringImages} />
+		<div class="offer__body">
+			<ul class="offer__list">
+				{
+					services.map((service, index) => (
+						<li data-reveal style={`--reveal-delay:${index * 0.07}s`}>
+							<a href={`/services#${service.slug}`}>
+								<span class="offer__name">{service.name}</span>
+								<span class="offer__desc">{service.summary}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<a class="arrow offer__more" href="/services">See our services <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 
 	<!-- ============ SELECTED WORK ============ -->
-	<section class="section" id="work">
+	<section class="section tone tone-clay" id="work">
 		<div class="container">
 			<div class="work__head">
 				<h2 class="statement">Selected Work</h2>
@@ -159,15 +205,23 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 		</div>
 	</section>
 
-	<!-- ============ BRANDS ============ -->
-	<section class="section brands tone tone-clay">
+	<!-- ============ BRANDS: logos rolling sideways on plain paper ============ -->
+	<section class="section brands">
 		<div class="container">
 			<p class="caps brands__label">Brands we've worked with</p>
-			<ul class="brands__list">
+		</div>
+		{/* The list is rendered twice so the loop is seamless; the copy is hidden from screen readers. */}
+		<div class="brands__reel">
+			<ul class="brands__track">
 				{
-					brands.map((brand, index) => (
-						<li data-reveal style={`--reveal-delay:${index * 0.08}s`}>
-							{brand}
+					[...brands, ...brands].map((brand, index) => (
+						<li class="brands__tile" aria-hidden={index < brands.length ? undefined : 'true'}>
+							<img
+								src={`${IMG}/logos/${brand.logo}.jpg`}
+								alt={index < brands.length ? brand.name : ''}
+								loading="lazy"
+								decoding="async"
+							/>
 						</li>
 					))
 				}
@@ -177,21 +231,17 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 
 	<!-- ============ TEAM ============ -->
 	<section class="split-hero split-hero--flip team" id="team">
-		<div class="split-hero__media" data-reveal="wipe">
-			<img
-				src={`${IMG}/team/team-band.jpg`}
-				alt="Cameras, monitors and lights set up for a studio video shoot"
-				loading="lazy"
-				decoding="async"
-			/>
-		</div>
+		<MediaCycle class="split-hero__media" images={teamImages} dots />
 		<div class="split-hero__panel tone tone-sage">
 			<div class="split-hero__top">
 				<h2 class="statement">The team behind CILO</h2>
+				{/* TODO(review copy) */}
 				<p class="copy">
-					Strategists, photographers, editors and social leads who plan the work
-					and then show up to make it.
+					Three teams work on every account, and they sit in the same studio.
 				</p>
+				<ul class="team__list">
+					{teams.map((team) => <li>{team}</li>)}
+				</ul>
 			</div>
 			<a class="arrow" href="/team">Meet the team <span aria-hidden="true">→</span></a>
 		</div>
@@ -205,21 +255,66 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 </SiteLayout>
 
 <style>
+	/* ---------- hero: the photo at its own proportions, words on its dark left side ---------- */
+	.hero {
+		position: relative;
+		background: var(--c-graphite);
+		color: var(--c-paper);
+		/* Button colours for a dark ground (see .btn--tone). */
+		--tone-bg: var(--c-night);
+		--tone-fg: var(--c-paper);
+		--tone-accent: var(--c-butter);
+		--tone-accent-on: var(--c-ink);
+	}
+	.hero__img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	/* A soft shadow from the left edge keeps the words readable over the backdrop. */
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, rgb(18 16 15 / 0.7), rgb(18 16 15 / 0.32) 30%, transparent 48%);
+		pointer-events: none;
+	}
+	.hero__words {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: clamp(1.1rem, 2vw, 1.75rem);
+		/* Starts a quarter of the way down the photo, under the softbox. */
+		padding: 17vw var(--gutter) 0;
+	}
 	.hero__statement {
 		max-width: 11ch;
 	}
-
-	/* ---------- what we do ---------- */
-	.offer__grid {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-		gap: clamp(2rem, 8vw, 8rem);
+	.hero__line {
+		line-height: 1.6;
+	}
+	/* Two set lines, so the four services never break mid-name. */
+	.hero__line span {
+		display: block;
+	}
+	.hero__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 2rem;
 		align-items: center;
+		margin-top: 0.5rem;
+	}
+
+	/* ---------- what we do: a tall photo fills the left third, edge to edge ---------- */
+	.offer {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 	}
 	.offer :global(.offer__media) {
-		aspect-ratio: 2 / 3;
-		max-width: 360px;
-		width: 100%;
+		min-height: clamp(34rem, 92vh, 58rem);
 	}
 	.offer__list {
 		display: grid;
@@ -231,27 +326,46 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 		line-height: 1.12;
 		letter-spacing: -0.02em;
 	}
-	/* Rows alternate between the grotesque and the serif. */
-	.offer__list li:nth-child(even) {
-		font-family: var(--theme-font-family-serif);
-		font-weight: 300;
-		letter-spacing: -0.015em;
+	/* Every title uses the grotesque (the "Brand Strategy" face). The serif is
+	   kept for the description under each title only. */
+	.offer__list {
+		gap: 0.55em;
 	}
 	.offer__list a {
+		display: grid;
+		gap: 0.2em;
 		color: inherit;
 		text-decoration: none;
 		transition: color 0.35s var(--ease-out), padding-left 0.5s var(--ease-out);
 	}
-	.offer__list a:hover {
-		color: var(--c-paper);
+	/* The block's accent (oxblood here): pale text would be too faint on this ground. */
+	.offer__list a:hover,
+	.offer__list a:focus-visible,
+	.offer__list a:active {
+		color: var(--tone-accent);
 		padding-left: 0.3em;
 	}
+	.offer__name {
+		font-family: var(--theme-font-family-sans);
+	}
+	.offer__desc {
+		font-family: var(--theme-font-family-serif);
+		font-weight: 400;
+		font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+		line-height: 1.3;
+		letter-spacing: 0;
+		max-width: 38ch;
+	}
 	.offer__body {
+		align-self: center;
+		padding: clamp(3.5rem, 8vw, 7.5rem) var(--gutter) clamp(3.5rem, 8vw, 7.5rem) clamp(2rem, 6vw, 6rem);
+	}
+	.offer__list,
+	.offer__more {
 		max-width: 46rem;
 	}
 	.offer__more {
 		display: flex;
-		margin-left: auto;
 	}
 
 	/* ---------- selected work ---------- */
@@ -296,35 +410,102 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 		margin: 0;
 	}
 
-	/* ---------- brands ---------- */
-	.brands__label {
-		margin-bottom: 1.5rem;
+	/* ---------- brands: a strip of logos that rolls sideways ----------
+	   Plain paper between two colour blocks, so it is kept shallower than a full section. */
+	.brands {
+		padding-block: clamp(2.5rem, 5vw, 4.5rem);
 	}
-	.brands__list {
+	.brands__label {
+		margin-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
+	}
+	.brands__reel {
+		overflow: hidden;
+	}
+	.brands__track {
+		--logo-gap: clamp(1.75rem, 4vw, 4rem);
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.2rem clamp(1.5rem, 5vw, 5rem);
+		gap: var(--logo-gap);
+		width: max-content;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-family: var(--theme-font-family-serif);
-		font-weight: 300;
-		font-size: clamp(2.1rem, 4.6vw, 4.4rem);
-		line-height: 1.1;
-		letter-spacing: -0.015em;
+		animation: brands-roll 75s linear infinite;
+	}
+	.brands__reel:hover .brands__track {
+		animation-play-state: paused;
+	}
+	/* One loop moves the strip by exactly one copy of the list. */
+	@keyframes brands-roll {
+		to {
+			transform: translateX(calc(-50% - var(--logo-gap) / 2));
+		}
+	}
+	.brands__tile {
+		--tile: clamp(6.5rem, 11vw, 10rem);
+		flex: none;
+		width: var(--tile);
+		height: var(--tile);
+		/* Same paper as the page. The moving strip is its own layer, so the logo's
+		   white can only blend with a background that travels with it. */
+		background: var(--c-paper);
+	}
+	.brands__tile img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		/* Blends a logo's white background into the page. The slight lift first
+		   clears backgrounds that were saved a shade off white. */
+		filter: brightness(1.07) contrast(1.06);
+		mix-blend-mode: multiply;
 	}
 
 	/* ---------- team ---------- */
 	.team {
 		min-height: clamp(460px, 70vh, 780px);
 	}
+	.team__list {
+		display: grid;
+		gap: 0.3rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--theme-font-family-serif);
+		font-size: clamp(1.3rem, 1.75vw, 1.7rem);
+		line-height: 1.15;
+	}
 
 	@media (max-width: 900px) {
-		.offer__grid {
+		/* On a phone the photo is cropped tall so the words have room: headline
+		   under the softbox, links along the bottom. */
+		.hero {
+			--hero-h: clamp(32rem, 82svh, 46rem);
+		}
+		.hero__img {
+			height: var(--hero-h);
+			object-fit: cover;
+			object-position: 47% center;
+		}
+		.hero::after {
+			background: linear-gradient(180deg, transparent 55%, rgb(18 16 15 / 0.78));
+		}
+		.hero__words {
+			justify-content: space-between;
+			/* A quarter of the way down: just under the bright softbox. */
+			padding: calc(var(--hero-h) * 0.25) var(--gutter) 1.75rem;
+		}
+		.hero__links {
+			margin-top: auto;
+		}
+		.offer {
 			grid-template-columns: 1fr;
 		}
 		.offer :global(.offer__media) {
-			max-width: 240px;
+			min-height: 0;
+			aspect-ratio: 4 / 5;
+		}
+		.offer__body {
+			padding-left: var(--gutter);
 		}
 		.work__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -335,6 +516,13 @@ const brands = ['Tea Hut', 'Christina', 'R-Tech', 'Beta University'];
 		.work__frame img,
 		.offer__list a {
 			transition: none;
+		}
+		/* No rolling: the strip can be scrolled by hand instead. */
+		.brands__reel {
+			overflow-x: auto;
+		}
+		.brands__track {
+			animation: none;
 		}
 	}
 </style>

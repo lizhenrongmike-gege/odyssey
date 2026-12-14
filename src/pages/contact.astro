@@ -12,23 +12,17 @@ const seo = {
 ---
 
 <SiteLayout seo={seo}>
-	<section class="split-hero split-hero--flip contact">
-		<div class="split-hero__media">
-			<img
-				src="/assets/images/cilo/work/kitchen-surfaces/01.jpg"
-				alt="The mitred corner of a veined stone kitchen island beside fluted oak"
-				loading="eager"
-				decoding="async"
-			/>
-		</div>
-		<div class="split-hero__panel tone tone-sage">
-			<div class="split-hero__top">
-				<h1 class="statement statement--xl">Let's talk</h1>
-				<p class="copy">
-					Tell us about your brand and where you want it to go. We read every
-					message and reply by email to set up a discovery call.
-				</p>
-			</div>
+	<!-- One sage block: heading, form and direct contact details in a centred column. -->
+	<section class="section contact tone tone-sage">
+		<div class="contact__inner">
+			<h1 class="statement statement--xl">Let's talk</h1>
+			<p class="copy">
+				Tell us about your brand and where you want it to go. We read every
+				message and reply by email to set up a discovery call.
+			</p>
+			{/* The form posts to business.contactFormEndpoint (FormSubmit) in src/config/settings.js.
+			    Underscore fields are FormSubmit's: subject line, page shown afterwards, and a
+			    hidden trap field that only bots fill in. */}
 			<form
 				class="contact-form contact__form"
 				name="Contact Form"
@@ -37,7 +31,8 @@ const seo = {
 			>
 				<input type="hidden" name="_subject" value="New inquiry from cilomediastudio.com" />
 				<input type="hidden" name="_next" value={`${settings.url}/contact-thank-you`} />
-				<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+				<input type="hidden" name="_template" value="table" />
+				<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<label>Name<input type="text" name="name" autocomplete="name" required /></label>
 				<label>Email<input type="email" name="email" autocomplete="email" required /></label>
 				<label>Brand name<input type="text" name="brand" autocomplete="organization" /></label>
@@ -45,17 +40,29 @@ const seo = {
 				<button class="btn btn--tone" type="submit">Book a Discovery Call</button>
 			</form>
 			<p class="copy contact__direct">
-				Prefer email or a call? Write to
-				<a href={`mailto:${business.email}`}>{business.email}</a>
-				or phone <a href={`tel:${business.phoneHref}`}>{business.phone}</a>.
+				Prefer to talk? Call <a href={`tel:${business.phoneHref}`}>{business.phone}</a>.
 			</p>
 		</div>
 	</section>
 </SiteLayout>
 
 <style>
+	/* A single centred column: words centred, form fields left-aligned inside it. */
+	.contact__inner {
+		width: min(100% - 2 * var(--gutter), 34rem);
+		margin-inline: auto;
+		display: grid;
+		justify-items: center;
+		gap: clamp(1.5rem, 3vw, 2.25rem);
+		text-align: center;
+	}
 	.contact__form {
-		max-width: 30rem;
+		width: 100%;
+		margin-top: 0.5rem;
+		text-align: left;
+	}
+	.contact__form .btn {
+		justify-self: stretch;
 	}
 	.contact__direct a {
 		color: inherit;

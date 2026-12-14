@@ -1,6 +1,6 @@
 export default {
 	title: `Cilo Media Studio | Influencer & Social Media Marketing Agency`,
-	description: `Cilo Media Studio is a Bay Area marketing agency specializing in influencer and social media campaigns, cold outbound, SEO, and conversion optimization.`,
+	description: `Cilo Media Studio is a Bay Area marketing agency specializing in social media operation, paid ads, content filming, and creator partnerships.`,
 	url: `https://cilomediastudio.com`, // No trailing slash!
 	name: `Cilo Media Studio LLC`, // Legal entity name — used for the footer copyright. Keep this identical to the LLC registration and Meta Business Manager.
 	enableThemeSwitcher: false,
@@ -15,9 +15,17 @@ export default {
 		address: `2755 Country Dr, Ste 244, Fremont, CA 94536`,
 		phone: `(415) 988-0185`,
 		phoneHref: `+14159880185`,
+		// The company's contact address. It is NOT shown on the marketing pages
+		// (visitors use the form or the phone number); it appears only on the legal
+		// pages, which need a working contact, and it is where the form delivers.
 		email: `chloe@cilomediastudio.com`,
-		// Paste the endpoint from your form service (e.g. Formspree) here so the
-		// contact form delivers submissions to the email above. TODO: real endpoint.
-		contactFormEndpoint: `TODO: Formspree form endpoint, e.g. https://formspree.io/f/abcdwxyz`,
+		// The contact form posts to FormSubmit (formsubmit.co), which forwards each
+		// submission to the address in this URL. No account is needed. The address
+		// was confirmed on 13 Dec 2026 and a test from the local preview arrived.
+		// If FormSubmit asks to confirm again after launch (first submission from the
+		// live domain), click the link in that email. The confirmation email also
+		// gives a random string that can replace the address here, to keep it out of
+		// the page source.
+		contactFormEndpoint: `https://formsubmit.co/chloe@cilomediastudio.com`,
 	},
 };

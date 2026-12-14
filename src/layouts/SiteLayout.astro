@@ -21,6 +21,7 @@ const { seo } = Astro.props as Props;
 	// Motion for the whole site: scroll reveals, cycling photo frames and the
 	// sideways-sliding panels. Every page is complete without this script; it
 	// only adds movement, and it stays off when the visitor prefers less motion.
+	// (The one exception: choosing a photo from a thumbnail strip always works.)
 	const motionAllowed =
 		!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
 		'IntersectionObserver' in window;
@@ -46,30 +47,6 @@ const { seo } = Astro.props as Props;
 				if (target.getBoundingClientRect().top < window.innerHeight) target.classList.add('is-in');
 			});
 		}, 1500);
-
-		// ----- Cycling photo frames -----
-		const FRAME_MS = 4200;
-		document.querySelectorAll('[data-cycle]').forEach((frame, frameIndex) => {
-			const images = frame.querySelectorAll('.cycle__img');
-			const dots = frame.querySelectorAll('.cycle__dots span');
-			if (images.length < 2) return;
-			let current = 0;
-			let timer: number | undefined;
-			const advance = () => {
-				images[current].classList.remove('is-active');
-				dots[current]?.classList.remove('is-active');
-				current = (current + 1) % images.length;
-				images[current].classList.add('is-active');
-				dots[current]?.classList.add('is-active');
-			};
-			new IntersectionObserver((entries) => {
-				window.clearInterval(timer);
-				// Offset each frame a little so neighbours do not change in unison.
-				if (entries[0].isIntersecting) {
-					timer = window.setInterval(advance, FRAME_MS + (frameIndex % 3) * 700);
-				}
-			}).observe(frame);
-		});
 
 		// ----- Sideways-sliding panels -----
 		const wideScreen = window.matchMedia('(min-width: 901px)');
@@ -120,4 +97,104 @@ const { seo } = Astro.props as Props;
 			measure();
 		});
 	}
+
+	// ----- Cycling photo frames -----
+	// A frame changes photo by itself while it is on screen (only when motion is
+	// allowed). A frame with thumbnails can also be steered, with or without
+	// motion: pointing at a thumbnail, focusing it or tapping it shows that
+	// photo, and the frame waits for as long as the visitor stays on the strip.
+	const FRAME_MS = 4200;
+	document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((frame, frameIndex) => {
+		const images = frame.querySelectorAll('.cycle__img');
+		const dots = frame.querySelectorAll('.cycle__dots span');
+		const strip = frame.querySelector<HTMLElement>('.cycle__thumbs');
+		const thumbs = frame.querySelectorAll<HTMLElement>('.cycle__thumb');
+		if (images.length < 2) return;
+
+		// Offset each frame a little so neighbours do not change in unison.
+		const frameMs = FRAME_MS + (frameIndex % 3) * 700;
+		frame.style.setProperty('--cycle-ms', `${frameMs}ms`);
+
+		let current = 0;
+		let timer: number | undefined;
+		let onScreen = false;
+		let pointerOnStrip = false;
+		let keyboardOnStrip = false;
+
+		const show = (index: number) => {
+			if (index === current) return;
+			for (const set of [images, dots, thumbs]) {
+				set[current]?.classList.remove('is-active');
+				set[index]?.classList.add('is-active');
+			}
+			thumbs[current]?.removeAttribute('aria-current');
+			thumbs[index]?.setAttribute('aria-current', 'true');
+			current = index;
+		};
+
+		// On a narrow screen the strip scrolls sideways: follow the current thumbnail.
+		const followThumb = () => {
+			const thumb = thumbs[current];
+			if (!strip || !thumb || strip.scrollWidth <= strip.clientWidth) return;
+			strip.scrollTo({
+				left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2,
+				behavior: 'smooth',
+			});
+		};
+
+		// (Re)start the timer from zero, or stop it when the frame should wait.
+		const play = () => {
+			window.clearInterval(timer);
+			frame.classList.remove('is-playing');
+			const held = pointerOnStrip || keyboardOnStrip;
+			frame.classList.toggle('is-held', held);
+			if (!motionAllowed || !onScreen || held) return;
+			void frame.offsetWidth; // lets the bar above the thumbnail start again from empty
+			frame.classList.add('is-playing');
+			timer = window.setInterval(() => {
+				show((current + 1) % images.length);
+				followThumb();
+			}, frameMs);
+		};
+
+		thumbs.forEach((thumb, index) => {
+			// Mouse or pen: pointing is enough. Touch and keyboard: tap, Enter or focus.
+			thumb.addEventListener('pointerenter', (event) => {
+				if (event.pointerType !== 'touch') show(index);
+			});
+			thumb.addEventListener('focus', () => {
+				if (thumb.matches(':focus-visible')) show(index);
+			});
+			thumb.addEventListener('click', () => {
+				show(index);
+				play();
+			});
+		});
+		if (strip) {
+			strip.addEventListener('pointerenter', (event) => {
+				if (event.pointerType === 'touch') return;
+				pointerOnStrip = true;
+				play();
+			});
+			strip.addEventListener('pointerleave', () => {
+				pointerOnStrip = false;
+				play();
+			});
+			strip.addEventListener('focusin', (event) => {
+				keyboardOnStrip = (event.target as HTMLElement).matches(':focus-visible');
+				play();
+			});
+			strip.addEventListener('focusout', () => {
+				keyboardOnStrip = false;
+				play();
+			});
+		}
+
+		if (motionAllowed) {
+			new IntersectionObserver((entries) => {
+				onScreen = entries[0].isIntersecting;
+				play();
+			}).observe(frame);
+		}
+	});
 </script>

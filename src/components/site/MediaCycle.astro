@@ -1,35 +1,65 @@
 ---
 // A photo frame that slowly cross-fades through a few images.
 // The first image shows without JavaScript; the motion script lives in SiteLayout.
+//
+// With `thumbs` the frame becomes a small gallery: the photo fills the frame
+// and a strip of thumbnails is joined to its bottom edge. Pointing at a
+// thumbnail shows that image straight away; when the strip is left alone the
+// frame keeps changing by itself.
 export interface CycleImage {
 	src: string;
 	alt: string;
+	/** Small copy for the thumbnail strip. Falls back to `src`. */
+	thumb?: string;
+	/** CSS object-position: which part of the photo to keep when it is cropped
+	    to fill the frame, e.g. 'top' for a poster with its title at the top. */
+	position?: string;
 }
 export interface Props {
 	images: CycleImage[];
 	class?: string;
 	dots?: boolean;
+	thumbs?: boolean;
 	eager?: boolean;
 }
-const { images, class: className, dots = false, eager = false } = Astro.props;
+const { images, class: className, dots = false, thumbs = false, eager = false } = Astro.props;
+const showThumbs = thumbs && images.length > 1;
+const showDots = dots && !showThumbs && images.length > 1;
 ---
 
-<div class:list={['cycle', className]} data-cycle>
+<div class:list={['cycle', { 'cycle--gallery': showThumbs }, className]} data-cycle>
 	{
 		images.map((image, index) => (
 			<img
 				class:list={['cycle__img', { 'is-active': index === 0 }]}
 				src={image.src}
 				alt={image.alt}
+				style={image.position ? `object-position: ${image.position}; transform-origin: ${image.position}` : undefined}
 				loading={eager && index === 0 ? 'eager' : 'lazy'}
 				decoding="async"
 			/>
 		))
 	}
 	{
-		dots && images.length > 1 && (
+		showDots && (
 			<div class="cycle__dots" aria-hidden="true">
 				{images.map((_, index) => <span class:list={[{ 'is-active': index === 0 }]} />)}
+			</div>
+		)
+	}
+	{
+		showThumbs && (
+			<div class="cycle__thumbs" role="group" aria-label="Choose a photo">
+				{images.map((image, index) => (
+					<button
+						type="button"
+						class:list={['cycle__thumb', { 'is-active': index === 0 }]}
+						aria-label={`Show photo ${index + 1} of ${images.length}`}
+						aria-current={index === 0 ? 'true' : undefined}
+					>
+						<img src={image.thumb ?? image.src} alt="" loading="lazy" decoding="async" />
+					</button>
+				))}
 			</div>
 		)
 	}

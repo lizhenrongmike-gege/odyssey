@@ -10,12 +10,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const seo = {
 	title: 'Selected Work — CILO MEDIA STUDIO',
 	description:
-		'Recent projects from CILO MEDIA STUDIO: interiors, skincare, a bubble-tea launch and a Korean barbecue restaurant.',
+		'Recent work from CILO MEDIA STUDIO by industry: home materials, food and beverage franchises, beauty salons and e-commerce.',
 };
 
-const heroImages = projects.map((project) => ({
+// Cases whose cover is still a placeholder are left out of the hero.
+const heroImages = projects.filter((project) => project.data.coverAlt).map((project) => ({
 	src: `/assets/images/cilo/work/${project.slug}.jpg`,
 	alt: project.data.coverAlt,
+	position: project.data.coverPosition,
 }));
 ---
 
@@ -26,7 +28,7 @@ const heroImages = projects.map((project) => ({
 		<div class="split-hero__panel tone tone-olive">
 			<h1 class="statement statement--xl">Selected work</h1>
 			<p class="copy">
-				Strategy first, then made by hand. Scroll on for a few recent projects.
+				Strategy first, then made by hand. Scroll on for recent work, grouped by industry.
 			</p>
 		</div>
 	</section>

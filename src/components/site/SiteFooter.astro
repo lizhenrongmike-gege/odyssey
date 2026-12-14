@@ -1,6 +1,7 @@
 ---
 import settings from '../../config/settings.js';
 import Wordmark from './Wordmark.astro';
+import { footerSocials } from '../../config/footer.js';
 const { business } = settings;
 const year = new Date().getFullYear();
 
@@ -18,9 +19,13 @@ const columns = [
 		title: 'Get in touch',
 		links: [
 			{ label: 'Book a discovery call', href: '/contact' },
-			{ label: business.email, href: `mailto:${business.email}` },
 			{ label: business.phone, href: `tel:${business.phoneHref}` },
 		],
+	},
+	{
+		// Platforms and URLs live in src/config/footer.js.
+		title: 'Follow',
+		links: footerSocials.map((social) => ({ label: social.name, href: social.url, external: true })),
 	},
 	{
 		title: 'Legal',
@@ -44,7 +49,12 @@ const columns = [
 					<ul>
 						{column.links.map((link) => (
 							<li>
-								<a class="arrow" href={link.href}>
+								<a
+									class="arrow"
+									href={link.href}
+									target={link.external ? '_blank' : undefined}
+									rel={link.external ? 'noopener noreferrer' : undefined}
+								>
 									{link.label} <span aria-hidden="true">→</span>
 								</a>
 							</li>
@@ -54,7 +64,6 @@ const columns = [
 			))
 		}
 	</div>
-	<!-- TODO: add real Instagram / LinkedIn links here once the profile URLs are confirmed. -->
 	<p class="site-footer__base">
 		<span>© {year} {settings.name}. All rights reserved.</span>
 		<span>Burlingame, California</span>

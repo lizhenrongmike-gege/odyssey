@@ -3,95 +3,29 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import MediaCycle from '../components/site/MediaCycle.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 
+import { services } from '../config/services.js';
+
 const seo = {
 	title: 'Services — CILO MEDIA STUDIO',
 	description:
-		'Build, Create, Grow: brand strategy, photography and video, social media, creator partnerships, campaigns and search from one Bay Area studio.',
+		'Social media operation, paid ads, content filming and creator partnerships from one Bay Area studio.',
 };
 
 const IMG = '/assets/images/cilo';
 
+// Hero photo. One image for now; add more lines and the frame cross-fades through them.
 const heroImages = [
-	{ src: `${IMG}/services/create-3.jpg`, alt: 'A swimmer surfacing in bright blue water' },
-	{ src: `${IMG}/services/grow-1.jpg`, alt: 'Sample cups of milk tea lined up on a table at a tasting event' },
-	{ src: `${IMG}/services/build-1.jpg`, alt: 'Branded water bottles and certificates for a university program' },
-];
-
-const services = [
 	{
-		name: 'Build',
-		slug: 'build',
-		tone: 'sage',
-		barTone: 'olive',
-		tagline: 'Get the story straight before anything gets made.',
-		body: 'Strategy is the cheapest part to skip and the most expensive part to fix later. We start by working out who the brand is for, what it should sound like and how it should look. Then we write it down, so every photo, caption and campaign pulls in the same direction.',
-		items: [
-			{ term: 'Brand strategy', desc: 'Your audience, your competitors and the one idea your brand should be known for.' },
-			{ term: 'Positioning & messaging', desc: 'A short guide your whole team can use: tagline options, key messages and tone of voice.' },
-			{ term: 'Creative direction', desc: 'Moodboards, colour and type direction, and a photo style to follow on every shoot.' },
-			{ term: 'Launch planning', desc: 'A channel-by-channel plan for an opening, a new product or a rebrand.' },
-		],
-		goodFor: 'New brands, openings, and businesses that have outgrown their first look.',
-		images: [
-			{ src: `${IMG}/services/build-1.jpg`, alt: 'Branded water bottles and certificates for a university program' },
-			{ src: `${IMG}/services/build-2.jpg`, alt: 'A name stamp marking the collar of a child’s shirt' },
-			{ src: `${IMG}/services/build-3.jpg`, alt: 'Fluted oak paneling under a pale stone counter' },
-			{ src: `${IMG}/services/build-4.jpg`, alt: 'Two illustrated name stamps beside coloured pencils and a toy car' },
-		],
-		link: { label: 'Start with a discovery call', href: '/contact' },
-	},
-	{
-		name: 'Create',
-		slug: 'create',
-		tone: 'oxblood',
-		barTone: 'butter',
-		tagline: 'Photos and films made on location, by us.',
-		body: 'We photograph and film your real space, your real product and your real people. Every shoot is planned around where the content will run, so one day on set can cover the website, the menu and the next month of posts.',
-		items: [
-			{ term: 'Photography', desc: 'Food, product, interiors and portraits, lit and styled on site.' },
-			{ term: 'Short-form video', desc: 'Vertical films shot and cut for Reels, TikTok and Shorts.' },
-			{ term: 'Event coverage', desc: 'Openings, tastings, seminars and launches, delivered while they are still news.' },
-			{ term: 'Content days', desc: 'A recurring shoot that keeps a library of fresh images ready to post.' },
-			{ term: 'Creative assets', desc: 'Menus, covers, graphics and templates for social and print.' },
-		],
-		goodFor: 'Restaurants, clinics, shops and product brands that need to be seen properly.',
-		images: [
-			{ src: `${IMG}/services/create-1.jpg`, alt: 'Chopsticks lifting a slice of vegetable pancake against a black background' },
-			{ src: `${IMG}/services/create-3.jpg`, alt: 'A swimmer surfacing in bright blue water' },
-			{ src: `${IMG}/services/create-2.jpg`, alt: 'Cameras, monitors and lights set up for a studio video shoot' },
-			{ src: `${IMG}/services/create-4.jpg`, alt: 'Two dancers in red light, blurred by movement' },
-		],
-		link: { label: 'See the work', href: '/work' },
-	},
-	{
-		name: 'Grow',
-		slug: 'grow',
-		tone: 'periwinkle',
-		barTone: 'night',
-		tagline: 'Put the brand in front of the right people, every week.',
-		body: 'Good content still needs a plan for where it goes. We run the channels, bring in creators your customers already follow, and build campaigns around the moments that matter to your business.',
-		items: [
-			{ term: 'Social media management', desc: 'A monthly calendar, posting, captions and community replies.' },
-			{ term: 'Creator partnerships', desc: 'We find, brief and manage local creators and influencers who fit the brand.' },
-			{ term: 'Campaigns', desc: 'Openings, seasonal pushes and product launches, planned from the idea to the last post.' },
-			{ term: 'SEO & local search', desc: 'Website copy and local listings that help nearby customers find you.' },
-			{ term: 'Reporting', desc: 'A plain-language monthly summary: what ran, what worked and what changes next.' },
-		],
-		goodFor: 'Brands with good content and no time to run it, or a launch coming up.',
-		images: [
-			{ src: `${IMG}/services/grow-2.jpg`, alt: 'Staff preparing drinks behind the counter of a bubble-tea shop' },
-			{ src: `${IMG}/services/grow-4.jpg`, alt: 'Guests raising glasses of sparkling wine at an outdoor brand event' },
-			{ src: `${IMG}/services/grow-3.jpg`, alt: 'An audience listening to a speaker in a room with tall windows' },
-			{ src: `${IMG}/services/grow-1.jpg`, alt: 'Sample cups of milk tea lined up on a table at a tasting event' },
-		],
-		link: { label: 'Book a discovery call', href: '/contact' },
+		src: `${IMG}/services/hero-chess.jpg`,
+		alt: 'A hand lifting a white chess king above a toppled black king on a sunlit board',
+		position: 'center 40%',
 	},
 ];
 
 const steps = [
 	{ term: 'Discovery call', desc: 'We talk through your brand, your goals and what you have already tried.' },
 	{ term: 'Proposal', desc: 'You get a written scope, timeline and price before any work starts.' },
-	{ term: 'Make', desc: 'Strategy sessions, shoot days and edits, with your review built into each stage.' },
+	{ term: 'Make', desc: 'Planning sessions, shoot days and campaign setup, with your review built into each stage.' },
 	{ term: 'Launch and adjust', desc: 'We publish, watch what works and shape the next month around it.' },
 ];
 ---
@@ -102,21 +36,26 @@ const steps = [
 		<MediaCycle class="split-hero__media" images={heroImages} dots eager />
 		<div class="split-hero__panel">
 			<h1 class="statement statement--xl services__statement">
-				Strategy, content and growth, from one studio.
+				End-to-End Marketing. Built for Growth.
 			</h1>
 			<div class="split-hero__foot">
+				{/* TODO(review copy) */}
 				<p class="copy">
-					Three ways we help: <a class="services__jump" href="#build">Build</a> the
-					foundation, <a class="services__jump" href="#create">Create</a> the content,
-					<a class="services__jump" href="#grow">Grow</a> the audience. Take one or
-					all three.
+					{
+						services.map((service, index) => (
+							<>
+								<a class="services__jump" href={`#${service.slug}`}>{service.name}</a>{index < services.length - 1 ? ', ' : '. '}
+							</>
+						))
+					}
+					Take one or combine them.
 				</p>
 				<a class="arrow" href="/contact">Book a discovery call <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 	</section>
 
-	<!-- ============ BUILD / CREATE / GROW ============ -->
+	<!-- ============ THE FOUR SERVICES (data: src/config/services.js) ============ -->
 	{
 		services.map((service, index) => (
 			<section
@@ -137,6 +76,16 @@ const steps = [
 							</div>
 						))}
 					</dl>
+					{service.platforms && (
+						<div class="svc__platforms">
+							<h3 class="caps">Platforms we run ads on</h3>
+							<ul>
+								{service.platforms.map((platform) => (
+									<li>{platform}</li>
+								))}
+							</ul>
+						</div>
+					)}
 					<p class="svc__fit">
 						<span class="caps">Good for</span>
 						{service.goodFor}
@@ -144,7 +93,22 @@ const steps = [
 				</div>
 				<div class="svc__media">
 					<div class="svc__sticky">
-						<MediaCycle class="svc__cycle" images={service.images} dots />
+						{service.stats ? (
+							<div class="svc__stats">
+								{/* TODO(client): paid ads stats — replace these targets with real results in src/config/services.js */}
+								<p class="caps">{service.statsTitle}</p>
+								<dl>
+									{service.stats.map((stat) => (
+										<div>
+											<dt>{stat.value}</dt>
+											<dd>{stat.label}</dd>
+										</div>
+									))}
+								</dl>
+							</div>
+						) : (
+							<MediaCycle class="svc__cycle" images={service.images} dots thumbs={service.gallery} />
+						)}
 						<a class={`linkbar tone tone-${service.barTone}`} href={service.link.href}>
 							{service.link.label} <span aria-hidden="true">→</span>
 						</a>
@@ -237,6 +201,65 @@ const steps = [
 		min-height: 0;
 	}
 
+	/* ---------- Paid Ads: big-number panel in place of the photo ---------- */
+	.svc__stats {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+		padding: clamp(2rem, 5vw, 5rem) var(--gutter);
+		background: var(--c-butter);
+		color: var(--c-ink);
+	}
+	.svc__stats dl {
+		display: grid;
+		margin: 0;
+		border-top: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+	}
+	.svc__stats dl > div {
+		display: grid;
+		gap: 0.5rem;
+		padding: clamp(1.1rem, 2.4vw, 2rem) 0;
+		border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+	}
+	.svc__stats dt {
+		font-family: var(--theme-font-family-sans);
+		font-weight: 700;
+		font-size: clamp(2rem, 4.6vw, 4.5rem);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	.svc__stats dd {
+		margin: 0;
+		font-size: 0.95rem;
+		overflow-wrap: anywhere;
+	}
+	.svc__platforms {
+		display: grid;
+		gap: 0.75rem;
+	}
+	.svc__platforms h3 {
+		font-family: var(--theme-font-family-sans);
+	}
+	.svc__platforms ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.svc__platforms li {
+		padding: 0.45rem 0.9rem;
+		border: 1px solid currentColor;
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
 	/* ---------- numbered steps ---------- */
 	.steps {
 		counter-reset: step;
@@ -271,6 +294,11 @@ const steps = [
 		.svc :global(.svc__cycle) {
 			flex: none;
 			aspect-ratio: 4 / 5;
+		}
+		/* A 3:4 photo area (the shape of the posters) plus the thumbnail strip. */
+		.svc :global(.svc__cycle.cycle--gallery) {
+			aspect-ratio: auto;
+			height: calc(100vw * 4 / 3 + var(--strip-h));
 		}
 		.steps > li {
 			grid-template-columns: 2.5rem minmax(0, 1fr);

@@ -9,6 +9,12 @@ export interface Props {
 	headingLevel?: 'h2' | 'h3';
 }
 const { project, label = 'See project', headingLevel: Heading = 'h2' } = Astro.props;
+const { barImage, barAlt, coverAlt, coverPosition } = project.data;
+const base = `/assets/images/cilo/work/${project.slug}`;
+// The bar shows its own image when the project has one, otherwise a slice of the cover.
+const image = barImage
+	? { src: `${base}/${barImage}`, alt: barAlt ?? coverAlt, position: undefined }
+	: { src: `${base}.jpg`, alt: coverAlt, position: coverPosition };
 ---
 
 <a class={`pbar tone tone-${project.data.tone}`} href={`/work/${project.slug}`}>
@@ -21,8 +27,9 @@ const { project, label = 'See project', headingLevel: Heading = 'h2' } = Astro.p
 	</div>
 	<div class="pbar__media">
 		<img
-			src={`/assets/images/cilo/work/${project.slug}.jpg`}
-			alt={project.data.coverAlt}
+			src={image.src}
+			alt={image.alt}
+			style={image.position ? `object-position: ${image.position}` : undefined}
 			loading="lazy"
 			decoding="async"
 		/>

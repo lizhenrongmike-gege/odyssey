@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 
 const { project, next } = Astro.props;
 const { Content } = await project.render();
-const { title, category, summary, tone, coverAlt, scope, gallery } = project.data;
+const { title, category, summary, tone, coverAlt, coverPosition, scope, resultsTitle, results, products, gallery } =
+	project.data;
 
 const seo = {
 	title: `${title} — CILO MEDIA STUDIO`,
@@ -21,16 +22,28 @@ const seo = {
 };
 
 const imageBase = `/assets/images/cilo/work/${project.slug}`;
-// Two staggered columns: odd images left, even images right.
-const leftColumn = gallery.filter((_, index) => index % 2 === 0);
-const rightColumn = gallery.filter((_, index) => index % 2 === 1);
+// Two staggered columns. An image goes where its `side` says; without one,
+// images alternate left, right, left…
+const sideOf = (image: (typeof gallery)[number], index: number) => image.side ?? (index % 2 === 0 ? 'left' : 'right');
+const leftColumn = gallery.filter((image, index) => sideOf(image, index) === 'left');
+const rightColumn = gallery.filter((image, index) => sideOf(image, index) === 'right');
+// When one column has fewer photos, its last photo stays in view while the
+// longer column scrolls past, so no empty space is left beside it.
+const pinnedColumn =
+	leftColumn.length === rightColumn.length ? -1 : leftColumn.length < rightColumn.length ? 0 : 1;
 ---
 
 <SiteLayout seo={seo}>
 	<!-- ============ HERO: cover photo | colour panel ============ -->
 	<section class="split-hero">
 		<div class="split-hero__media">
-			<img src={`${imageBase}.jpg`} alt={coverAlt} loading="eager" decoding="async" />
+			<img
+				src={`${imageBase}.jpg`}
+				alt={coverAlt}
+				style={coverPosition ? `object-position: ${coverPosition}` : undefined}
+				loading="eager"
+				decoding="async"
+			/>
 		</div>
 		<div class={`split-hero__panel tone tone-${tone}`}>
 			<div class="split-hero__top">
@@ -55,6 +68,26 @@ const rightColumn = gallery.filter((_, index) => index % 2 === 1);
 		</div>
 	</section>
 
+	<!-- ============ RESULTS ============ -->
+	{
+		results.length > 0 && (
+			<section class="section case__results-section">
+				<div class="container">
+					{/* TODO(client): real case data — values come from the case's markdown file */}
+					<h2 class="caps case__results-title">{resultsTitle}</h2>
+					<dl class="case__results">
+						{results.map((result) => (
+							<div>
+								<dt>{result.value}</dt>
+								<dd>{result.label}</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</section>
+		)
+	}
+
 	<!-- ============ STORY: heading left | body right ============ -->
 	<section class="section">
 		<div class="container case__body">
@@ -62,13 +95,36 @@ const rightColumn = gallery.filter((_, index) => index % 2 === 1);
 		</div>
 	</section>
 
+	<!-- ============ PRODUCTS: three in a row ============ -->
+	{
+		products.length > 0 && (
+			<section class="section case__products-section">
+				<ul class="container case__products">
+					{products.map((product, index) => (
+						<li data-reveal style={`--reveal-delay:${(index % 3) * 0.08}s`}>
+							<img
+								src={`${imageBase}/${product.file}`}
+								alt={product.alt}
+								width="720"
+								height="720"
+								loading="lazy"
+								decoding="async"
+							/>
+							<p class="caps">{product.name}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+
 	<!-- ============ GALLERY ============ -->
 	{
 		gallery.length > 0 && (
 			<section class="section case__gallery-section">
 				<div class="container case__gallery">
-					{[leftColumn, rightColumn].map((column) => (
-						<div class="case__column">
+					{[leftColumn, rightColumn].map((column, columnIndex) => (
+						<div class:list={['case__column', { 'case__column--pin': columnIndex === pinnedColumn }]}>
 							{column.map((image) => (
 								<div data-reveal="wipe">
 									<img
@@ -118,6 +174,40 @@ const rightColumn = gallery.filter((_, index) => index % 2 === 1);
 		font-size: 0.92rem;
 	}
 
+	/* ---------- results: a row of headline figures ---------- */
+	.case__results-section {
+		padding-bottom: 0;
+	}
+	.case__results-title {
+		font-family: var(--theme-font-family-sans);
+		margin-bottom: 1rem;
+	}
+	.case__results {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 0 clamp(1.5rem, 4vw, 4rem);
+		margin: 0;
+	}
+	.case__results > div {
+		display: grid;
+		align-content: start;
+		gap: 0.5rem;
+		padding: 1.25rem 0;
+		border-top: 1px solid color-mix(in oklab, var(--c-ink) 22%, transparent);
+	}
+	.case__results dt {
+		font-family: var(--theme-font-family-serif);
+		font-weight: 300;
+		font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+		line-height: 1.05;
+		overflow-wrap: anywhere;
+	}
+	.case__results dd {
+		margin: 0;
+		font-size: 0.92rem;
+		overflow-wrap: anywhere;
+	}
+
 	/* Plain markdown laid out as heading-left / body-right: every h2 sits in the
 	   left column and the paragraphs that follow it fill the right column. */
 	.case__body {
@@ -149,6 +239,29 @@ const rightColumn = gallery.filter((_, index) => index % 2 === 1);
 		margin-top: clamp(1.5rem, 3vw, 2.5rem);
 	}
 
+	/* ---------- products: square shots, three in a row ---------- */
+	.case__products-section {
+		padding-top: 0;
+	}
+	.case__products {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.5rem, 2vw, 2rem);
+		margin-block: 0;
+		list-style: none;
+	}
+	.case__products img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	.case__products p {
+		font-family: var(--theme-font-family-sans);
+		margin-top: 0.75rem;
+	}
+
 	/* ---------- gallery: two staggered columns ---------- */
 	.case__gallery-section {
 		padding-top: 0;
@@ -169,6 +282,17 @@ const rightColumn = gallery.filter((_, index) => index % 2 === 1);
 	.case__column img {
 		width: 100%;
 		height: auto;
+	}
+	/* The shorter column runs the full height of the gallery and its last
+	   photo sticks near the top of the screen while the other column scrolls. */
+	.case__column--pin {
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
+	}
+	.case__column--pin > :last-child {
+		position: sticky;
+		top: clamp(1rem, 4vh, 2.5rem);
 	}
 
 	/* ---------- next project ---------- */
@@ -204,6 +328,9 @@ const rightColumn = gallery.filter((_, index) => index % 2 === 1);
 		}
 		.case__column:last-child {
 			margin-top: 0;
+		}
+		.case__column--pin > :last-child {
+			position: static;
 		}
 	}
 </style>

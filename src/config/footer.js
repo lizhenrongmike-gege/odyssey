@@ -1,7 +1,6 @@
-// No real social accounts are wired yet. Add real Cilo Media Studio profiles
-// (e.g. Instagram, LinkedIn) here when available — do not add placeholder or
-// broken links. Each item: { name, url, icon } using an mdi/ic iconify name.
-export const footerSocials = [];
+// Social profiles shown in the site footer. One entry per platform; to add
+// another, add a line with its name and full profile URL.
+export const footerSocials = [{ name: 'Instagram', url: 'https://www.instagram.com/cilomediastudio/' }];
 
 export const footerLists = [
 	{

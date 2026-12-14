@@ -5,23 +5,49 @@ import CtaBand from '../components/site/CtaBand.astro';
 const seo = {
 	title: 'Team — CILO MEDIA STUDIO',
 	description:
-		'A small crew of strategists, photographers, editors and social leads who plan the work and then make it.',
+		'Three teams behind every account: operations, strategy and content, and performance and paid ads.',
 };
 
 const IMG = '/assets/images/cilo';
 
-// Add real people here to switch the page to a portrait grid:
-//   { name: 'First name', role: 'Role', photo: '/assets/images/cilo/team/<file>.jpg' }
-// Portraits are 4:5. While the list is empty the page shows the roles on a project.
-const members: { name: string; role: string; photo: string }[] = [];
+// The team is described by function. No personal names or photos.
+// TODO(review copy): all wording below is a first draft for the team to edit.
+const teams = [
+	{
+		name: 'Operations team',
+		detail: 'Social media operation, community, creator outreach',
+		body: 'Runs your accounts day to day: scheduling and publishing posts, replying to comments and messages, and contacting and coordinating creators.',
+	},
+	{
+		name: 'Strategy & Content team',
+		detail: 'Brand strategy, content planning, filming',
+		body: 'Decides what the brand should say and plans the calendar around it, then photographs and films the content on location.',
+	},
+	{
+		name: 'Performance / Paid Ads team',
+		detail: 'Data-driven ads across Meta, Google and more',
+		body: 'Builds and manages paid campaigns, tests creative and audiences, and reports on spend and results.',
+	},
+];
 
-const roles = [
-	{ name: 'Strategy', detail: 'Audience, positioning, messaging' },
-	{ name: 'Creative direction', detail: 'The look, the shot list, the styling' },
-	{ name: 'Photo & film', detail: 'Camera, light and sound on location' },
-	{ name: 'Editing', detail: 'Colour, cuts and captions' },
-	{ name: 'Social & creators', detail: 'Calendar, community, partnerships' },
-	{ name: 'Client lead', detail: 'Your one point of contact' },
+// Photos of the team at work, shown as a row of three.
+// TODO(client): stand-in images supplied 13 Dec; swap for the photographer's shots.
+const onSet = [
+	{
+		src: `${IMG}/team/cafe-shoot.jpg`,
+		alt: 'Two people filming a dessert and an iced coffee at a café table, one with a camera and one with a phone on a gimbal',
+		caption: 'On location',
+	},
+	{
+		src: `${IMG}/team/event-filming.jpg`,
+		alt: 'A videographer in a CILO Media Studio T-shirt filming a speaker at an anniversary banquet',
+		caption: 'Event filming',
+	},
+	{
+		src: `${IMG}/team/opening-day.jpg`,
+		alt: 'A camera crew filming a ribbon-cutting outside a shop on its opening day',
+		caption: 'Opening day',
+	},
 ];
 ---
 
@@ -35,88 +61,52 @@ const roles = [
 					Great brands aren't built by one person. They're built by people who
 					share the same picture of where the brand is going.
 				</p>
+				{/* TODO(review copy) */}
 				<p>
-					CILO is a small crew on purpose. The strategist who writes your plan is
-					in the room on shoot day, and the person who edits the film knows what
-					the caption needs to say. You deal with one team that has seen the
-					whole project.
+					CILO works as three teams that share one plan. The people who run
+					your accounts sit beside the people who film the content and the
+					people who manage the ad budget, so what gets posted, what gets shot
+					and what gets promoted all point the same way.
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ============ PEOPLE (or, until portraits arrive, the roles on a project) ============ -->
+	<!-- ============ TEAMS BY FUNCTION (no personal photos) ============ -->
 	<section class="section tone tone-periwinkle">
 		<div class="container">
-			{
-				members.length > 0 ? (
-					<div class="people">
-						{members.map((member, index) => (
-							<article class="person" data-reveal style={`--reveal-delay:${(index % 3) * 0.08}s`}>
-								<img src={member.photo} alt={`${member.name}, ${member.role}`} loading="lazy" decoding="async" />
-								<h2 class="statement statement--sm">{member.name}</h2>
-								<p class="caps">{member.role}</p>
-							</article>
-						))}
-					</div>
-				) : (
-					<>
-						<h2 class="statement roles__title">Who is on your project</h2>
-						<ul class="roles">
-							{roles.map((role, index) => (
-								<li data-reveal style={`--reveal-delay:${(index % 3) * 0.08}s`}>
-									<h3 class="statement statement--sm">{role.name}</h3>
-									<p class="caps">{role.detail}</p>
-								</li>
-							))}
-						</ul>
-					</>
-				)
-			}
+			<h2 class="statement roles__title">Who is on your account</h2>
+			<ul class="roles">
+				{
+					teams.map((team, index) => (
+						<li data-reveal style={`--reveal-delay:${index * 0.08}s`}>
+							<h3 class="statement statement--sm">{team.name}</h3>
+							<p class="caps">{team.detail}</p>
+							<p class="roles__body">{team.body}</p>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
 
 	<!-- ============ ON SET ============ -->
 	<section class="section">
 		<div class="container onset">
-			<figure class="onset__wide" data-reveal="wipe">
-				<img
-					src={`${IMG}/team/studio-1.jpg`}
-					alt="Cameras, monitors and lights set up for a studio video shoot"
-					width="1800"
-					height="1350"
-					loading="lazy"
-					decoding="async"
-				/>
-				<figcaption class="caps">In the studio</figcaption>
-			</figure>
-			<figure class="onset__tall" data-reveal="wipe" style="--reveal-delay:0.12s">
-				<img
-					src={`${IMG}/team/studio-2.jpg`}
-					alt="Film lights on stands beside a stack of branded panels"
-					width="1350"
-					height="1800"
-					loading="lazy"
-					decoding="async"
-				/>
-				<figcaption class="caps">Lighting a product shoot</figcaption>
-			</figure>
+			{
+				onSet.map((photo, index) => (
+					<figure data-reveal="wipe" style={`--reveal-delay:${index * 0.12}s`}>
+						<img src={photo.src} alt={photo.alt} width="1086" height="1448" loading="lazy" decoding="async" />
+						<figcaption class="caps">{photo.caption}</figcaption>
+					</figure>
+				))
+			}
 		</div>
 	</section>
-	<figure class="onset-band" data-reveal="wipe">
-		<img
-			src={`${IMG}/team/studio-3.jpg`}
-			alt="Guests raising glasses of sparkling wine at an outdoor brand event"
-			width="1800"
-			height="1200"
-			loading="lazy"
-			decoding="async"
-		/>
-	</figure>
 
 	<CtaBand
 		title="Work with us."
-		lead="Tell us about your brand. We will tell you who would be on it and what we would do first."
+		lead="Tell us about your brand. We will tell you which teams would be on it and what we would do first."
 		tone="olive"
 	/>
 </SiteLayout>
@@ -134,8 +124,7 @@ const roles = [
 	.roles__title {
 		margin-bottom: clamp(2rem, 4vw, 3.5rem);
 	}
-	.roles,
-	.people {
+	.roles {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 4rem);
@@ -152,48 +141,44 @@ const roles = [
 	.roles h3 {
 		font-family: var(--theme-font-family-serif);
 	}
-	.person img {
-		width: 100%;
-		aspect-ratio: 4 / 5;
-		object-fit: cover;
-		margin-bottom: 1rem;
-	}
-	.person .caps {
-		margin-top: 0.4rem;
+	.roles__body {
+		font-size: 0.95rem;
+		line-height: 1.45;
+		max-width: 36ch;
+		margin: 0.4rem 0 0;
 	}
 
-	/* ---------- on set ---------- */
+	/* ---------- on set: three portrait photos, the middle one set lower ---------- */
 	.onset {
 		display: grid;
-		grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-		gap: clamp(1rem, 3vw, 3rem);
-		align-items: end;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1rem, 2.4vw, 2.25rem);
+		align-items: start;
 	}
-	.onset figure,
-	.onset-band {
+	.onset figure {
 		margin: 0;
 	}
-	.onset img,
-	.onset-band img {
+	.onset figure:nth-child(2) {
+		margin-top: clamp(1.5rem, 5vw, 4.5rem);
+	}
+	.onset img {
 		width: 100%;
 		height: auto;
 	}
 	.onset figcaption {
 		margin-top: 0.75rem;
 	}
-	.onset-band img {
-		aspect-ratio: 16 / 7;
-		object-fit: cover;
-		object-position: center 35%;
-	}
 
 	@media (max-width: 900px) {
-		.roles,
-		.people {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.roles {
+			grid-template-columns: 1fr;
 		}
 		.onset {
 			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+		.onset figure:nth-child(2) {
+			margin-top: 0;
 		}
 	}
 </style>

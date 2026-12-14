@@ -8,13 +8,13 @@ const selectOptions = ['Google Search', 'Social Media', 'Referral', 'Other'];
 ---
 
 <form name="Contact Form" method="POST" action={business.contactFormEndpoint}>
-	<!-- Form-service fields (Formspree convention): subject line + post-submit redirect. -->
+	<!-- Form-service fields (FormSubmit): subject line + post-submit redirect. -->
 	<input type="hidden" name="_subject" value="New inquiry from cilomediastudio.com" />
 	<input type="hidden" name="_next" value={`${url}/contact-thank-you`} />
 	<!-- Honeypot to reduce spam; real users never see or fill this. -->
 	<input
 		type="text"
-		name="_gotcha"
+		name="_honey"
 		style="display:none !important"
 		tabindex="-1"
 		autocomplete="off"

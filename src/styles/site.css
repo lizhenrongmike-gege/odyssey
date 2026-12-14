@@ -32,12 +32,15 @@
 .tone-paper { --tone-bg: var(--c-paper); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
 .tone-cream { --tone-bg: var(--c-cream); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
 .tone-butter { --tone-bg: var(--c-butter); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
+.tone-ochre { --tone-bg: var(--c-ochre); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
 .tone-sage { --tone-bg: var(--c-sage); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
 .tone-clay { --tone-bg: var(--c-clay); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
 .tone-periwinkle { --tone-bg: var(--c-periwinkle); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
+.tone-slate { --tone-bg: var(--c-slate); --tone-fg: var(--c-ink); --tone-accent: var(--c-oxblood); --tone-accent-on: var(--c-paper); }
 .tone-oxblood { --tone-bg: var(--c-oxblood); --tone-fg: var(--c-paper); --tone-accent: var(--c-butter); --tone-accent-on: var(--c-ink); }
 .tone-olive { --tone-bg: var(--c-olive); --tone-fg: var(--c-paper); --tone-accent: var(--c-butter); --tone-accent-on: var(--c-ink); }
 .tone-night { --tone-bg: var(--c-night); --tone-fg: var(--c-paper); --tone-accent: var(--c-butter); --tone-accent-on: var(--c-ink); }
+.tone-graphite { --tone-bg: var(--c-graphite); --tone-fg: var(--c-paper); --tone-accent: var(--c-butter); --tone-accent-on: var(--c-ink); }
 
 /* ---------- Type ---------- */
 .statement {
@@ -304,6 +307,71 @@
 .cycle__dots span { width: 1.6rem; height: 2px; background: rgb(255 255 255 / 0.45); transition: background 0.6s; }
 .cycle__dots span.is-active { background: #fff; }
 
+/* ---------- Gallery frame: photo on top, thumbnail strip joined underneath ----------
+   The photo fills everything above the strip and the thumbnails sit edge to
+   edge, so the frame is covered from corner to corner.
+   Pointing at a thumbnail (or focusing or tapping it) shows that photo.
+   While the strip is left alone the frame keeps changing by itself, and the
+   bar on the current thumbnail fills to show when the next change is due. */
+.cycle--gallery {
+	--strip-h: clamp(4rem, 6.4vw, 6rem);
+}
+.cycle--gallery .cycle__img {
+	height: calc(100% - var(--strip-h));
+}
+/* Quicker change while the visitor is choosing. */
+.cycle.is-held .cycle__img { transition-duration: 0.35s; }
+
+.cycle__thumbs {
+	position: absolute;
+	inset: auto 0 0;
+	height: var(--strip-h);
+	display: flex;
+	overflow-x: auto;
+	scrollbar-width: none;
+	background: var(--c-night);
+}
+.cycle__thumbs::-webkit-scrollbar { display: none; }
+.cycle__thumb {
+	position: relative;
+	flex: 1 0 3.25rem;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	overflow: hidden;
+	cursor: pointer;
+}
+.cycle__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0.62;
+	transition: opacity 0.35s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.cycle__thumb.is-active img,
+.cycle__thumb:focus-visible img { opacity: 1; transform: scale(1.06); }
+.cycle__thumb:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* The bar across the top of the current thumbnail. */
+.cycle__thumb::after {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 3px;
+	background: #fff;
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+.cycle__thumb.is-active::after { transform: scaleX(1); }
+.cycle.is-playing .cycle__thumb.is-active::after {
+	animation: cycle-progress var(--cycle-ms, 4200ms) linear both;
+}
+@keyframes cycle-progress {
+	from { transform: scaleX(0); }
+}
+
 /* ---------- Drifting strip of photos ---------- */
 .reel { overflow: hidden; }
 .reel__track {
@@ -380,7 +448,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.cycle__img { transition: none; }
+	.cycle__img,
+	.cycle__thumb img { transition: none; }
 	.cycle__img.is-active { animation: none; }
 	.reel { overflow-x: auto; }
 	.reel__track { animation: none; }
