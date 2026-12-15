@@ -3,8 +3,8 @@ title: Sparkle
 category: E-commerce · Brand Development
 order: 4
 tone: oxblood
-# Copy supplied by the client on 13 Dec.
-summary: A wellness-inspired crystal brand featuring carefully curated gemstones from around the world.
+# Copy supplied by the client on 14 Dec.
+summary: A wellness-inspired crystal brand that brings together natural gemstones, intentional living, and meaningful storytelling.
 coverAlt: A hand wearing a stack of crystal bead bracelets, held palm-up over wet rocks in a stream
 coverWidth: 1500
 coverHeight: 2000
@@ -41,12 +41,16 @@ gallery:
 
 ## The brief
 
-Transform an independent business into a distinctive lifestyle brand centered on mindfulness, positive energy, and emotional connection.
+Build a distinctive lifestyle brand around natural gemstones, with a visual identity that reflects mindfulness, positive energy, and a connection to nature.
 
 ## What we did
 
-Brand positioning, creative storytelling, e-commerce website development, and social media account setup.
+We focused on capturing the unique characteristics of each crystal through detailed product photography, highlighting natural textures, inclusions, and transparency while preserving their true colors.
+
+Inspired by the brand’s identity, we also created outdoor lifestyle imagery using natural sunlight, water, and organic textures to bring the brand’s philosophy to life.
+
+This creative direction was carried across the e-commerce website and social media, combining visual storytelling with crystal symbolism and daily affirmations.
 
 ## How it gets used
 
-Connect products with meaningful storytelling, crystal symbolism, and daily affirmations, establishing a cohesive brand identity and direct-to-consumer online presence.
+Detailed product imagery supports the online shopping experience, while lifestyle photography creates emotional connections across social media and brand campaigns. Together, they establish a cohesive and recognizable brand identity.

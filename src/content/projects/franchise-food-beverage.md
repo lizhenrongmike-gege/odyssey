@@ -24,7 +24,6 @@ gallery:
   - { file: '01.jpg', alt: 'A row of layered milk-tea desserts in branded cups on a wooden counter', width: 1200, height: 1800 }
   - { file: 'shuyi-signage.jpg', alt: 'Wall signage reading "7,000 Stores" and "Shuyi Grass Jelly & Tea" beside a red rabbit logo on oak panelling', width: 1800, height: 1199, side: right }
   - { file: 'menu-at-counter.jpg', alt: 'A customer holding the illustrated drinks menu at the counter of the shop', width: 1200, height: 1800, side: right }
-  - { file: 'fen-ajie-poster.jpg', alt: 'Poster for Fen Ajie Super Potato noodles: chopsticks lifting noodles from a black pot, with large red lettering', width: 676, height: 736, side: left }
 ---
 
 ## The brief

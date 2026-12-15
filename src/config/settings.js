@@ -13,8 +13,8 @@ export default {
 		legalName: `Cilo Media Studio LLC`,
 		pointOfContact: `Chloe Lyu`,
 		address: `2755 Country Dr, Ste 244, Fremont, CA 94536`,
-		phone: `(415) 988-0185`,
-		phoneHref: `+14159880185`,
+		phone: `(650) 575-2566`,
+		phoneHref: `+16505752566`,
 		// The company's contact address. It is NOT shown on the marketing pages
 		// (visitors use the form or the phone number); it appears only on the legal
 		// pages, which need a working contact, and it is where the form delivers.
