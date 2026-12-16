@@ -135,6 +135,24 @@
 .arrow:hover { text-decoration: underline; }
 .arrow:hover > span { transform: translateX(0.4rem); }
 .arrow--back:hover > span { transform: translateX(-0.4rem); }
+/* A phone has no hover to show that a quiet link can be pressed, so links
+   marked `arrow--tap` turn into full-size buttons there. */
+@media (max-width: 700px) {
+	.arrow--tap {
+		justify-content: center;
+		min-height: 3rem;
+		padding: 0 1.4rem;
+		border: 1px solid var(--tone-fg);
+		background: var(--tone-fg);
+		color: var(--tone-bg);
+		font-size: 0.76rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+	.arrow--tap:hover { text-decoration: none; }
+	.arrow--tap:active { background: var(--tone-accent); color: var(--tone-accent-on); }
+}
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(3.5rem, 8vw, 7.5rem) 0; }
@@ -445,6 +463,19 @@
 	.glide__text { padding-bottom: 3.5rem; }
 	.pbar { grid-template-columns: 1fr; }
 	.pbar__media { min-height: 46vw; order: -1; }
+}
+
+/* On a phone the link bar under a home page photo becomes a button set on the photo. */
+@media (max-width: 700px) {
+	.glide__photo { position: relative; }
+	.glide__photo .linkbar {
+		position: absolute;
+		inset: auto var(--gutter) var(--gutter);
+		min-height: 3.5rem;
+		padding: 0 1.25rem;
+		font-weight: 600;
+	}
+	.glide__photo .linkbar:active { background: var(--tone-fg); color: var(--tone-bg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

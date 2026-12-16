@@ -99,7 +99,7 @@ const teams = ['Operations', 'Strategy & Content', 'Performance / Paid Ads'];
 			</p>
 			<div class="hero__links">
 				<a class="btn btn--tone" href="/contact">Book a Discovery Call</a>
-				<a class="arrow" href="/work">View our work <span aria-hidden="true">→</span></a>
+				<a class="arrow arrow--tap" href="/work">View our work <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 	</section>
@@ -166,7 +166,7 @@ const teams = ['Operations', 'Strategy & Content', 'Performance / Paid Ads'];
 					))
 				}
 			</ul>
-			<a class="arrow offer__more" href="/services">See our services <span aria-hidden="true">→</span></a>
+			<a class="arrow arrow--tap offer__more" href="/services">See our services <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 
@@ -175,7 +175,7 @@ const teams = ['Operations', 'Strategy & Content', 'Performance / Paid Ads'];
 		<div class="container">
 			<div class="work__head">
 				<h2 class="statement">Selected Work</h2>
-				<a class="arrow" href="/work">See more <span aria-hidden="true">→</span></a>
+				<a class="arrow arrow--tap" href="/work">See more <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="work__grid">
 				{
@@ -243,7 +243,7 @@ const teams = ['Operations', 'Strategy & Content', 'Performance / Paid Ads'];
 					{teams.map((team) => <li>{team}</li>)}
 				</ul>
 			</div>
-			<a class="arrow" href="/team">Meet the team <span aria-hidden="true">→</span></a>
+			<a class="arrow arrow--tap" href="/team">Meet the team <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 
@@ -510,6 +510,31 @@ const teams = ['Operations', 'Strategy & Content', 'Performance / Paid Ads'];
 		.work__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 1.5rem 1rem;
+		}
+	}
+	@media (max-width: 700px) {
+		/* The header has no button on a phone, so the hero's takes over its red. */
+		.hero__links {
+			display: grid;
+			gap: 0.75rem;
+		}
+		.hero__links .btn {
+			min-height: 3rem;
+			background: var(--theme-primary);
+			color: var(--theme-on-primary);
+		}
+		.hero__links .arrow {
+			width: auto;
+			background: transparent;
+			color: var(--c-paper);
+		}
+		/* Tighter, so the title stays on one line beside the button. */
+		.work__head {
+			align-items: center;
+			gap: 0.75rem;
+		}
+		.work__head .arrow {
+			padding: 0 1rem;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
